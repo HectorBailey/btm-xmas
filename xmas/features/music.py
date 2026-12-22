@@ -1,8 +1,8 @@
-"""The game's music with a touch of Christmas: soft sleigh bells in time with each track and now and then a few notes of
-a glockenspiel, taken from the notes the track itself is playing.
+"""The game's music made Christmassy: sleigh bells in time with each track, and a glockenspiel that plays the opening of
+Jingle Bells (1857) or a few rising notes, on the chord the track itself is playing.
 
 Each track's beats are found from its onsets. Where they can't be trusted there are no beats to shake to, so the bells
-only shimmer: a slow, loose swell every few seconds, which clashes with nothing.
+only shimmer: a loose swell every few seconds, which clashes with nothing.
 """
 
 from __future__ import annotations
@@ -24,9 +24,11 @@ KBPS = 192
 HOP = 512
 FPS = RATE / HOP
 # How far under the music, at each moment, the bells stay (dB, K-weighted).
-SLEIGH_UNDER = 17
-GLOCK_UNDER = 19
-SHIMMER_UNDER = 22
+SLEIGH_UNDER = 8
+GLOCK_UNDER = 7
+SHIMMER_UNDER = 10
+# The opening of Jingle Bells: when each note comes, in quarter notes, and its step of the chord (3 is the second).
+JINGLE = ((0, 1), (1, 1), (2, 1), (4, 1), (5, 1), (6, 1), (8, 1), (9, 2), (10, 0), (11.5, 3), (12, 1))
 # How clear the pulse must be for the bells to follow it, and for how many beats on end. The same onsets in a shuffled
 # order pass 0.2 now and then by chance, but not for so long.
 CLEAR = 0.2
@@ -170,6 +172,14 @@ def bells(mono: np.ndarray, found: dict) -> tuple[np.ndarray, np.ndarray, np.nda
             high = p + (72 if chord[0] >= 7 else 84)
             audio.add(layers[1], stereo(audio.glock(audio.note(high), RATE, 1.6), 0.35), int((t + j * step) * RATE), (0.8, 0.7, 1)[j])
 
+    def jingle(t: float, step: float) -> None:
+        chord = triad(notes[min(len(notes) - 1, int((t + 1) * FPS))])
+        if chord:
+            low = 72 if chord[0] >= 7 else 84
+            for when, which in JINGLE:
+                p = low + (*chord, chord[0] + 2)[which]
+                audio.add(layers[1], stereo(audio.glock(audio.note(p), RATE, 1.2), 0.35), int((t + when * step) * RATE), 0.9)
+
     run = swells = 0
     for i, t in enumerate(at):
         run = run + 1 if sure[i] else 0
@@ -183,11 +193,11 @@ def bells(mono: np.ndarray, found: dict) -> tuple[np.ndarray, np.ndarray, np.nda
             audio.add(layers[0], shakes[i % 6], int(t * RATE), swell * (1 if k % 2 == 0 else 0.75))
             if gap > 0.42:
                 audio.add(layers[0], shakes[(i + 3) % 6], int((t + gap / 2) * RATE), 0.38 * swell)
-        # three rising notes of the chord of the moment, every 16 beats
+        # the tune and three rising notes of the chord of the moment, by turns, every 16 beats
         if k % 16 == 8 and gap:
-            chime(t, gap / 2 if gap > 0.42 else gap)
+            (jingle if k == 8 else chime)(t, gap / 2 if gap > 0.42 else gap)
     # away from the beats: a swell of loose bells that rises and dies over two seconds or so, with a
-    # chord on the glockenspiel in every other one
+    # chord on the glockenspiel in every other one and the tune in the rest
     t = 2.0
     while t < n / RATE - 3:
         near = np.abs(at - (t + 1)).argmin() if len(at) else 0
@@ -200,8 +210,10 @@ def bells(mono: np.ndarray, found: dict) -> tuple[np.ndarray, np.ndarray, np.nda
             audio.add(layers[2], shakes[int(rng.integers(6))], int((t + 2.2 * u) * RATE), 0.5 * np.sin(np.pi * np.clip(u, 0, 1)) ** 2)
         if swells % 2:
             chime(t + 1.1, 0.24)
+        else:
+            jingle(t + 0.8, 0.26)
         swells += 1
-        t += rng.uniform(8, 11)
+        t += rng.uniform(5, 6.5)
     return tuple(layers)
 
 
