@@ -21,7 +21,7 @@ from xmas.context import Context, Part
 NAME = "Christmas"
 VERSION = "0.1"
 # In load order of the parts. A feature that fails stops the build unless --skip names it.
-FEATURES = ["hats", "lights", "dgun", "select", "music", "snow"]
+FEATURES = ["hats", "elves", "lights", "dgun", "select", "music", "snow"]
 
 
 def default_store() -> Path:

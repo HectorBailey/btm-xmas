@@ -102,6 +102,28 @@ class Model:
         """How high a vertex of this piece may be without making the model taller."""
         return self.top() - self.origin(piece)[1]
 
+    def surface(self, x: float, z: float) -> float:
+        """How high the original model reaches above a point of the ground, at rest; 0 where there is nothing."""
+        best = 0.0
+        for piece in self.pieces:
+            ox, oy, oz = self.origin(piece)
+            points = piece.points
+            for number, face in enumerate(piece.faces):
+                if number == piece.selection:
+                    continue
+                ax, ay, az = points[face[0]] if face else (0.0, 0.0, 0.0)
+                for i, j in zip(face[1:], face[2:]):
+                    (bx, by, bz), (cx, cy, cz) = points[i], points[j]
+                    area = (bx - ax) * (cz - az) - (cx - ax) * (bz - az)
+                    if abs(area) < 1e-6:
+                        continue
+                    px, pz = x - ox - ax, z - oz - az
+                    u = (px * (cz - az) - (cx - ax) * pz) / area
+                    v = ((bx - ax) * pz - px * (bz - az)) / area
+                    if u >= -1e-6 and v >= -1e-6 and u + v <= 1 + 1e-6:
+                        best = max(best, oy + ay + u * (by - ay) + v * (cy - ay))
+        return best
+
     def write(self) -> bytes:
         out = bytearray(self.data)
 
