@@ -2,7 +2,9 @@
 
     uv run build.py --game ~/.rwe/Data
 
-It prints the mod's digest, which btm-playtest takes as --mod-set. The mod's files are made here and never committed:
+It makes two mods and prints a line for each, its digest and its name: "Christmas", and "Christmas music", which is apart
+so that a player can leave it out and keep the game's own tracks. btm-playtest takes the digests, joined by a comma, as
+--mod-set. The mods' files are made here and never committed:
 they are edits of the game's own models, sounds and music.
 """
 
@@ -19,6 +21,8 @@ from pathlib import Path
 from xmas.context import Context, Part
 
 NAME = "Christmas"
+# The features that are mods of their own, and those mods' names.
+APART = {"music": "Christmas music"}
 VERSION = "0.1"
 # In load order of the parts. A feature that fails stops the build unless --skip names it.
 FEATURES = ["hats", "elves", "lights", "dgun", "select", "music", "snow"]
@@ -52,7 +56,7 @@ def fold(path: str) -> str:
     return path.replace("\\", "/").upper()
 
 
-def manifest(parts: list[Part]) -> bytes:
+def manifest(name: str, parts: list[Part]) -> bytes:
     entries = []
     seen = set()
     for p in parts:
@@ -70,7 +74,7 @@ def manifest(parts: list[Part]) -> bytes:
             raise SystemExit(f"unknown part kind {p.kind}")
     if len(entries) > 4096:
         raise SystemExit(f"{len(entries)} parts, and a mod holds at most 4096")
-    doc = {"format": 1, "name": NAME, "version": VERSION, "parts": entries}
+    doc = {"format": 1, "name": name, "version": VERSION, "parts": entries}
     if any(p.kind == "lua" for p in parts):
         doc["requires"] = {"lua": 1}
     return (json.dumps(doc, indent=1) + "\n").encode()
@@ -88,24 +92,24 @@ def main() -> None:
     ctx = Context(game_dir=args.game.expanduser(), cache_dir=Path(__file__).parent / ".cache")
     ctx.cache_dir.mkdir(exist_ok=True)
     names = [f for f in FEATURES if (not args.only or f in args.only) and f not in args.skip]
-    parts: list[Part] = []
+    mods: dict[str, list[Part]] = {}
     for name in names:
         feature = importlib.import_module(f"xmas.features.{name}")
         made = feature.build(ctx)
         size = sum(len(p.data) for p in made)
         print(f"{name}: {len(made)} files, {size / 1e6:.1f} MB", file=sys.stderr)
-        parts.extend(made)
+        mods.setdefault(APART.get(name, NAME), []).extend(made)
 
     store = args.store.expanduser()
-    for p in parts:
+    for p in (p for parts in mods.values() for p in parts):
         put(store, p.data)
         if args.out and p.kind == "data":
             target = args.out / p.path
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(p.data)
-    mod = put(store, manifest(parts))
     print(f"store: {store}", file=sys.stderr)
-    print(mod)
+    for name, parts in mods.items():
+        print(put(store, manifest(name, parts)), name)
 
 
 if __name__ == "__main__":
