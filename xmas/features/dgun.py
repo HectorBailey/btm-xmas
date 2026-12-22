@@ -1,10 +1,14 @@
 """The Commander says "Ho Ho Ho" when he fires the D-Gun.
 
 Both sides' D-Guns play sounds/disigun1.wav (weapons/weapons.tdf) and nothing else in the game does, so the file is
-replaced: a voice made here from nothing (a glottal source through the formants of "oh"), over the game's own zap.
+replaced: the voice, over the game's own zap. The voice is the recording assets/hohoho.wav, which is not in the repository;
+without it, one made here from nothing (a glottal source through the formants of "oh") stands in.
 """
 
 from __future__ import annotations
+
+import sys
+from pathlib import Path
 
 import numpy as np
 from scipy import signal
@@ -13,6 +17,7 @@ from .. import audio
 from ..context import Context, Part, data
 
 SOUND = "sounds/disigun1.wav"
+RECORDING = Path(__file__).parents[2] / "assets" / "hohoho.wav"
 RATE = audio.RATE
 
 # start, length of the breath, length of the vowel, pitch at its start and its end (Hz), strength.
@@ -94,12 +99,20 @@ def voice() -> np.ndarray:
     return out / np.abs(out).max()
 
 
+def recording() -> np.ndarray:
+    if not RECORDING.is_file():
+        print(f"dgun: no {RECORDING}, so the voice is the synthesised one", file=sys.stderr)
+        return voice()
+    rate, x = audio.read_wav(RECORDING.read_bytes())
+    return audio.resample(x, rate, RATE)
+
+
 def mix(zap: np.ndarray, rate: int) -> np.ndarray:
     """The voice over the zap, as loud as the zap was alone or a little more: it has words to carry."""
     zap = audio.resample(zap, rate, RATE)
     out = np.zeros(max(int(LENGTH * RATE), len(zap)))
     was = audio.peak_loudness(zap, RATE)
-    ho = voice()
+    ho = recording()
     audio.add(out, ho, 0, 10 ** ((was + 1 - audio.peak_loudness(ho, RATE)) / 20))
     audio.add(out, zap, 0, 10 ** (-9 / 20))
     peak = np.abs(out).max()
