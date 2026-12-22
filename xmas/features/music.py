@@ -10,7 +10,9 @@ from __future__ import annotations
 import hashlib
 import inspect
 import os
+import sys
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
 import numpy as np
 from scipy import signal
@@ -164,6 +166,36 @@ def shake(seed: int, length: float = 1.0) -> np.ndarray:
     return out / np.abs(out).max()
 
 
+# A recording of a strap of sleigh bells, which is not in the repository; without it the strap above stands in. When its
+# strong and its weak shakes come (seconds): one about every EVERY seconds, so that the ringing never stops.
+RECORDING = Path(__file__).parents[2] / "assets" / "sleighbells.wav"
+STRONG, WEAK = (1.03, 1.65, 2.31, 2.96), (0.72, 1.97, 2.66, 3.26)
+EVERY = 0.31
+
+
+def recorded() -> tuple[list[np.ndarray], list[np.ndarray], np.ndarray] | None:
+    """The recording's strong shakes, its weak ones, each with its loudest moment 0.05 s in, and the whole of it."""
+    if not RECORDING.is_file():
+        return None
+    rate, x = audio.read_wav(RECORDING.read_bytes())
+    x = audio.resample(x, rate, RATE)
+    x = signal.sosfilt(signal.butter(4, 900, "highpass", fs=RATE, output="sos"), x)
+    x /= np.abs(x).max()
+    n, lead = int(0.44 * RATE), int(0.05 * RATE)
+    loud = uniform_filter1d(x**2, int(0.01 * RATE))
+    edge = np.interp(np.arange(n) / RATE, [0, 0.02, 0.29, 0.44], [0, 1, 1, 0])
+
+    def cut(t: float) -> np.ndarray:
+        a = int((t - 0.04) * RATE)
+        top = a + int(loud[a : a + int(0.13 * RATE)].argmax())
+        piece = x[top - lead : top - lead + n] * edge
+        # the shakes differ by 10 dB; half of that is kept
+        return piece * (0.1 / np.sqrt((piece**2).mean())) ** 0.5
+
+    whole = x[int(0.1 * RATE) : int(4.2 * RATE)]
+    return [cut(t) for t in STRONG], [cut(t) for t in WEAK], whole
+
+
 def plan(mono: np.ndarray) -> dict:
     """The beats of a track, which of them are to be trusted, and its tempo."""
     env = onsets(mono)
@@ -183,6 +215,10 @@ def bells(mono: np.ndarray, found: dict) -> tuple[np.ndarray, np.ndarray, np.nda
     n = len(mono)
     layers = [np.zeros((n, 2)) for _ in range(3)]
     shakes = [stereo(shake(2412 + i), 0.25 * (-1) ** i) for i in range(6)]
+    real = recorded()
+    if real:
+        strong, weak = ([stereo(x, 0.2 * (-1) ** i) for i, x in enumerate(xs)] for xs in real[:2])
+        swell_of_bells = stereo(real[2] * np.sin(np.pi * np.linspace(0, 1, len(real[2]))) ** 0.7, 0)
     at, sure = found["beats"], found["sure"]
     notes = chroma(mono)
     rng = np.random.default_rng(24)
@@ -212,9 +248,16 @@ def bells(mono: np.ndarray, found: dict) -> tuple[np.ndarray, np.ndarray, np.nda
         gap = at[i + 1] - t if i + 1 < len(at) else 0
         if k < 24:
             swell = min(1, (k + 1) / 5, (24 - k) / 4)
-            audio.add(layers[0], shakes[i % 6], int(t * RATE), swell * (1 if k % 2 == 0 else 0.75))
-            if gap > 0.42:
-                audio.add(layers[0], shakes[(i + 3) % 6], int((t + gap / 2) * RATE), 0.7 * swell)
+            if real:
+                # as many shakes to the beat as keep nearest to the recording's own pace
+                turns = max(1, round(gap / EVERY))
+                for j in range(turns):
+                    of = strong if j == 0 else weak
+                    audio.add(layers[0], of[(i + j) % len(of)], int((t + gap * j / turns - 0.05) * RATE), swell)
+            else:
+                audio.add(layers[0], shakes[i % 6], int(t * RATE), swell * (1 if k % 2 == 0 else 0.75))
+                if gap > 0.42:
+                    audio.add(layers[0], shakes[(i + 3) % 6], int((t + gap / 2) * RATE), 0.7 * swell)
         # the tune, on the chord of the moment, every 16 beats
         if k % 16 == 4 and gap:
             jingle(t, gap / 2 if gap > 0.42 else gap)
@@ -226,7 +269,9 @@ def bells(mono: np.ndarray, found: dict) -> tuple[np.ndarray, np.ndarray, np.nda
         if len(at) and sure[near] and abs(at[near] - (t + 1)) < 2:
             t += 1
             continue
-        count = 9
+        if real:
+            audio.add(layers[2], swell_of_bells, int((t - 0.8) * RATE))
+        count = 0 if real else 9
         for j in range(count):
             u = (j + rng.uniform(-0.4, 0.4)) / count
             audio.add(layers[2], shakes[int(rng.integers(6))], int((t + 2.2 * u) * RATE), 0.5 * np.sin(np.pi * np.clip(u, 0, 1)) ** 2)
@@ -269,7 +314,8 @@ def carol(x: np.ndarray) -> tuple[np.ndarray, dict]:
 
 def _version() -> str:
     code = inspect.getsource(audio) + inspect.getsource(inspect.getmodule(_version))
-    return hashlib.sha256((code + np.__version__ + audio.ffmpeg_version()).encode()).hexdigest()
+    bells = RECORDING.read_bytes() if RECORDING.is_file() else b""
+    return hashlib.sha256((code + np.__version__ + audio.ffmpeg_version()).encode() + bells).hexdigest()
 
 
 def _make(raw: bytes) -> bytes:
@@ -277,6 +323,8 @@ def _make(raw: bytes) -> bytes:
 
 
 def build(ctx: Context) -> list[Part]:
+    if not RECORDING.is_file():
+        print(f"music: no {RECORDING}, so the bells are the synthesised ones", file=sys.stderr)
     tracks = []
     while ctx.loose(f"music/{len(tracks)}.mp3").is_file():
         tracks.append(ctx.loose(f"music/{len(tracks)}.mp3").read_bytes())
