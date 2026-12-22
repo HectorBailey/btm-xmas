@@ -142,6 +142,28 @@ def stereo(mono: np.ndarray, pan: float) -> np.ndarray:
     return np.stack([mono * np.cos(a), mono * np.sin(a)], axis=1) * np.sqrt(2)
 
 
+# One strap of bells for the whole soundtrack: the same few clear pitches at every shake (Hz). Different ones each time, or
+# bells that die at once, are heard as noise: a snare drum and not a jingle.
+STRAP = (2637, 2960, 3322, 3729, 4186, 4699, 5274)
+
+
+def shake(seed: int, length: float = 1.0) -> np.ndarray:
+    """One shake of the strap: its bells tumble after each other, each struck again more softly, and ring on. Peak 1."""
+    rng = np.random.default_rng(seed)
+    out = np.zeros(int(length * RATE))
+    t = np.arange(len(out)) / RATE
+    for turn, k in enumerate(rng.permutation(len(STRAP))):
+        f, decay = STRAP[k], 0.30 * STRAP[0] / STRAP[k]
+        ring = sum(a * np.sin(2 * np.pi * f * m * t) * np.exp(-t * m / decay) for m, a in ((1, 1.0), (2.41, 0.22)))
+        ring *= np.minimum(1, t / 0.003)
+        hit = 0.022 * turn + rng.uniform(0, 0.012)
+        for again in (1.0, 0.5, 0.28):
+            audio.add(out, ring, int(hit * RATE), again * rng.uniform(0.7, 1))
+            hit += rng.uniform(0.07, 0.12)
+    out *= np.minimum(1, (length - t) / 0.1)
+    return out / np.abs(out).max()
+
+
 def plan(mono: np.ndarray) -> dict:
     """The beats of a track, which of them are to be trusted, and its tempo."""
     env = onsets(mono)
@@ -160,7 +182,7 @@ def bells(mono: np.ndarray, found: dict) -> tuple[np.ndarray, np.ndarray, np.nda
     """The three layers, each at its own full strength: sleigh bells, glockenspiel, shimmer."""
     n = len(mono)
     layers = [np.zeros((n, 2)) for _ in range(3)]
-    shakes = [stereo(audio.sleigh(RATE, 2412 + i, 0.30, 18), 0.25 * (-1) ** i) for i in range(6)]
+    shakes = [stereo(shake(2412 + i), 0.25 * (-1) ** i) for i in range(6)]
     at, sure = found["beats"], found["sure"]
     notes = chroma(mono)
     rng = np.random.default_rng(24)
@@ -192,10 +214,10 @@ def bells(mono: np.ndarray, found: dict) -> tuple[np.ndarray, np.ndarray, np.nda
             swell = min(1, (k + 1) / 5, (24 - k) / 4)
             audio.add(layers[0], shakes[i % 6], int(t * RATE), swell * (1 if k % 2 == 0 else 0.75))
             if gap > 0.42:
-                audio.add(layers[0], shakes[(i + 3) % 6], int((t + gap / 2) * RATE), 0.38 * swell)
-        # the tune and three rising notes of the chord of the moment, by turns, every 16 beats
-        if k % 16 == 8 and gap:
-            (jingle if k == 8 else chime)(t, gap / 2 if gap > 0.42 else gap)
+                audio.add(layers[0], shakes[(i + 3) % 6], int((t + gap / 2) * RATE), 0.7 * swell)
+        # the tune, on the chord of the moment, every 16 beats
+        if k % 16 == 4 and gap:
+            jingle(t, gap / 2 if gap > 0.42 else gap)
     # away from the beats: a swell of loose bells that rises and dies over two seconds or so, with a
     # chord on the glockenspiel in every other one and the tune in the rest
     t = 2.0
@@ -204,7 +226,7 @@ def bells(mono: np.ndarray, found: dict) -> tuple[np.ndarray, np.ndarray, np.nda
         if len(at) and sure[near] and abs(at[near] - (t + 1)) < 2:
             t += 1
             continue
-        count = 26
+        count = 9
         for j in range(count):
             u = (j + rng.uniform(-0.4, 0.4)) / count
             audio.add(layers[2], shakes[int(rng.integers(6))], int((t + 2.2 * u) * RATE), 0.5 * np.sin(np.pi * np.clip(u, 0, 1)) ** 2)
