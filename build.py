@@ -25,7 +25,7 @@ NAME = "Christmas"
 APART = {"music": "Christmas music"}
 VERSION = "0.1"
 # In load order of the parts. A feature that fails stops the build unless --skip names it.
-FEATURES = ["hats", "elves", "lights", "dgun", "select", "music", "snow"]
+FEATURES = ["hats", "elves", "lights", "trees", "dgun", "select", "music", "snow"]
 
 
 def default_store() -> Path:
