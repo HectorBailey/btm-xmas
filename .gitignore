@@ -1,0 +1,11 @@
+.cache/
+out/
+preview/
+__pycache__/
+.venv/
+*.wav
+*.mp3
+*.3do
+*.gaf
+*.tnt
+*.hpi
