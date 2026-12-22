@@ -3,4 +3,7 @@ name = "btm-xmas"
 version = "0.1.0"
 description = "A Christmas mod for btm, built from the player's own game files"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "numpy>=2.4.6",
+    "scipy>=1.17.1",
+]
