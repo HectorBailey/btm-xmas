@@ -1,0 +1,24 @@
+{
+ "track": 7,
+ "key": null,
+ "meter": 3,
+ "division": 2,
+ "anchors": [[0, 0.162], [55, 26.357], [92, 43.921], [109, 52.069], [128, 61.062], [176, 83.924], [189, 90.147], [204, 97.224], [223, 106.351], [258, 122.948], [277, 132.041], [309, 147.229]],
+ "sections": [
+  {"name": "intro", "from": 0.0, "to": 23.023, "pulse": false, "energy": 0.1, "note": "quiet strings around F minor and C, hardly any attacks"},
+  {"name": "percussion enters", "from": 23.023, "to": 34.427, "pulse": true, "energy": 0.56, "note": "light percussion over a D centre"},
+  {"name": "first swell", "from": 34.427, "to": 45.838, "pulse": true, "energy": 0.94, "note": "fuller, A# and C#"},
+  {"name": "C passage", "from": 45.838, "to": 57.275, "pulse": true, "energy": 0.75, "note": "steadier, C centre"},
+  {"name": "main theme", "from": 57.275, "to": 80.114, "pulse": true, "energy": 0.99, "note": "full waltz in C minor, moving to G# and A#"},
+  {"name": "A# and A turn", "from": 80.114, "to": 91.562, "pulse": false, "energy": 0.8, "note": "slightly quieter, attacks too scattered to trust the grid here, harmony moves A#, G#, A, E minor"},
+  {"name": "quiet bridge", "from": 91.562, "to": 100.106, "pulse": true, "energy": 0.71, "note": "G# against D minor, two bars each"},
+  {"name": "second theme", "from": 100.106, "to": 111.567, "pulse": true, "energy": 1.0, "note": "C# minor, F# minor and B, the clearest waltz pulse"},
+  {"name": "third theme", "from": 111.567, "to": 125.819, "pulse": true, "energy": 0.99, "note": "F and D minor, full and loud"},
+  {"name": "closing", "from": 125.819, "to": 137.262, "pulse": false, "energy": 0.84, "note": "D centre, attacks too scattered to trust the grid"},
+  {"name": "ending", "from": 137.262, "to": 147.409, "pulse": false, "energy": 0.49, "note": "last chords, then silence from about 142 s"}
+ ],
+ "chords": [[0.162, null], [5.877, "Fm"], [7.306, "C"], [8.735, "Fm"], [14.45, null], [17.308, "Fm"], [18.737, null], [24.452, "D"], [25.881, null], [30.155, "F#m"], [31.579, "G#"], [33.003, "D"], [34.427, "A#"], [35.851, null], [38.699, "A#"], [40.123, null], [41.547, "C#"], [42.972, null], [47.276, "C"], [50.152, "Cm"], [51.59, "C"], [53.016, null], [57.275, "Cm"], [60.115, null], [62.967, "Cm"], [64.396, null], [68.683, "Fm"], [70.112, null], [71.54, "A#"], [74.398, "Fm"], [75.827, null], [77.256, "E"], [80.114, "A#"], [82.971, null], [87.275, "A"], [88.711, null], [92.978, "G#"], [94.393, "Dm"], [97.224, null], [98.665, "G#"], [100.106, null], [102.988, "F#m"], [105.871, "B"], [108.722, null], [110.145, "F#m"], [111.567, "F"], [112.99, null], [114.412, "Dm"], [115.835, null], [117.258, "Gm"], [118.68, null], [120.103, "Dm"], [122.948, null], [125.819, "D"], [127.255, null], [128.691, "D"], [130.127, null], [131.562, "D"], [134.414, null], [135.838, "Dm"], [137.262, "D#"], [138.686, null], [140.11, "D"], [141.5, null]],
+ "accents": [[5.877, 0.45], [23.023, 0.75], [34.427, 1.0], [44.4, 0.86], [57.275, 0.88], [68.683, 0.7], [78.685, 0.88]],
+ "confidence": {"grid": 0.65, "downbeat": 0.75, "chords": 0.6},
+ "audit": "A 3/4 waltz at 126 bpm; the 84 reading is false (chords and accents repeat every 3 beats). It holds one average tempo but the ensemble wanders about 20 ms either side, so the anchors follow it, and single attacks scatter as much again. The first 23 s have too few attacks to prove a pulse, and around 80 to 91 s and after 126 s they scatter too much. The harmony changes key often, so no key is given."
+}

@@ -1,0 +1,20 @@
+{
+ "track": 0,
+ "key": "D# minor",
+ "meter": 4,
+ "division": 2,
+ "anchors": [],
+ "sections": [
+  {"name": "opening", "from": 0.0, "to": 9.03, "pulse": false, "energy": 0.62, "note": "high held D# minor, no low end"},
+  {"name": "darker", "from": 9.03, "to": 15.223, "pulse": false, "energy": 0.73, "note": "low voices enter, D# major colour"},
+  {"name": "wandering", "from": 15.223, "to": 25.827, "pulse": false, "energy": 0.76, "note": "slow shifting chords, A then A# and D"},
+  {"name": "build", "from": 25.827, "to": 40.581, "pulse": false, "energy": 0.88, "note": "steadier and fuller, D#, F#, G, B, G# minor"},
+  {"name": "B minor", "from": 40.581, "to": 47.964, "pulse": false, "energy": 0.87, "note": "warm B minor plateau, then a lead in"},
+  {"name": "climax", "from": 47.964, "to": 52.6, "pulse": false, "energy": 1.0, "note": "loudest: F major arrival"},
+  {"name": "coda", "from": 52.6, "to": 64.418, "pulse": false, "energy": 0.1, "note": "sudden near silence, small high notes over C#, silent from about 60 s"}
+ ],
+ "chords": [[0.0, "D#m"], [3.0, null], [9.03, "D#"], [13.497, null], [23.0, "A#"], [24.237, "D"], [25.827, null], [29.586, "G"], [30.439, "B"], [32.272, null], [38.9, "G#"], [40.581, "Bm"], [47.111, "E"], [47.964, "F"], [53.541, null]],
+ "accents": [[9.03, 0.6], [25.827, 0.4], [40.581, 0.6], [47.964, 1.0]],
+ "confidence": {"grid": 0, "downbeat": 0, "chords": 0.5},
+ "audit": "Free, slow orchestral atmosphere with no provable pulse: onset times are hardly more regular than shuffled ones, so there is no grid. The accents and section borders are measured attacks of new chords, good to roughly 0.05 to 0.1 s because the notes swell in. The key leans to D# minor but wanders, and many chords are not plain triads. The meter is a placeholder."
+}

@@ -1,0 +1,23 @@
+{
+ "track": 4,
+ "key": "G minor",
+ "meter": 3,
+ "division": 3,
+ "anchors": [[0, 0.1135], [300, 148.4231]],
+ "sections": [
+  {"name": "intro", "from": 0.0, "to": 17.911, "pulse": false, "energy": 0.46, "note": "soft, no clear beat, no low notes at first"},
+  {"name": "main theme", "from": 17.911, "to": 41.64, "pulse": true, "energy": 0.86, "note": "clear three, pickup on the last third of the beat"},
+  {"name": "climax", "from": 41.64, "to": 59.437, "pulse": true, "energy": 0.98, "note": "loudest stretch"},
+  {"name": "come down", "from": 59.437, "to": 72.785, "pulse": true, "energy": 0.83, "note": ""},
+  {"name": "second intro", "from": 72.785, "to": 78.718, "pulse": false, "energy": 0.2, "note": "the first 147 beats return from here, soft again"},
+  {"name": "second build", "from": 78.718, "to": 90.582, "pulse": true, "energy": 0.66, "note": ""},
+  {"name": "main theme repeat", "from": 90.582, "to": 114.312, "pulse": true, "energy": 0.91, "note": "same music as the first main theme"},
+  {"name": "climax repeat", "from": 114.312, "to": 132.109, "pulse": true, "energy": 1.0, "note": ""},
+  {"name": "closing", "from": 132.109, "to": 148.423, "pulse": true, "energy": 0.73, "note": ""},
+  {"name": "tail", "from": 148.423, "to": 157.0, "pulse": false, "energy": 0.05, "note": "last notes ring out, then silence"}
+ ],
+ "chords": [[0.114, null], [9.012, "Dm"], [10.495, null], [14.944, "Cm"], [17.911, "D#"], [19.394, null], [23.843, "Dm"], [25.326, null], [26.809, "D#"], [29.775, null], [35.708, "F"], [37.191, "D#"], [38.674, null], [41.64, "Cm"], [43.123, null], [49.056, "C"], [50.539, null], [53.505, "Cm"], [54.988, null], [59.437, "D"], [62.404, "Dm"], [63.887, null], [68.336, "D"], [69.819, null], [71.302, "C"], [72.785, "D"], [74.268, null], [81.684, "Dm"], [83.167, null], [87.616, "Cm"], [90.582, "D#"], [92.065, null], [96.515, "Dm"], [97.998, null], [99.481, "D#"], [102.447, null], [108.38, "F"], [109.863, "D#"], [111.346, null], [114.312, "Cm"], [115.795, null], [121.727, "C"], [123.211, null], [126.177, "Cm"], [127.66, null], [132.109, "D"], [135.075, "Dm"], [136.558, null], [141.008, "D"], [142.491, null], [143.974, "C"], [145.457, "D"], [146.94, null]],
+ "accents": [[37.685, 0.79], [54.988, 0.62], [66.853, 0.69], [80.201, 1.0], [110.357, 0.87], [127.66, 0.6]],
+ "confidence": {"grid": 0.85, "downbeat": 0.9, "chords": 0.4},
+ "audit": "A swung three (beats split in thirds, a pickup on the last third) at a constant 121.37. Notes repeat every 3 beats all through, and the first 147 beats come back whole at 72.8 s, where the copied audio agrees with the grid to about 2 ms. The soft intros have too few attacks to trust. Harmony is dense, so many chords are left empty."
+}

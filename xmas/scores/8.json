@@ -1,0 +1,24 @@
+{
+ "track": 8,
+ "key": "E minor",
+ "meter": 4,
+ "division": 2,
+ "anchors": [[0, 0.115], [176, 120.249], [180, 122.965], [192, 131.156]],
+ "sections": [
+  {"name": "intro", "from": 0.0, "to": 11.036, "pulse": true, "energy": 0.39, "note": "light groove: sparse shaker or cymbal figures on the sixteenths, quiet low harmony"},
+  {"name": "groove A", "from": 11.036, "to": 43.8, "pulse": true, "energy": 0.8, "note": "full groove enters, busy sixteenth figures"},
+  {"name": "climax A", "from": 43.8, "to": 54.721, "pulse": false, "energy": 1.0, "note": "loudest sustained passage, percussion drops almost out; the click runs on underneath but is hardly audible"},
+  {"name": "break A", "from": 54.721, "to": 60.182, "pulse": true, "energy": 0.62, "note": "thin, bright and high, ticking percussion alone over B and E minor"},
+  {"name": "link A", "from": 60.182, "to": 65.643, "pulse": false, "energy": 0.85, "note": "chords swell and fade, few attacks"},
+  {"name": "intro repeat", "from": 65.643, "to": 76.564, "pulse": true, "energy": 0.41, "note": "the intro again"},
+  {"name": "groove B", "from": 76.564, "to": 109.328, "pulse": true, "energy": 0.8, "note": "exact copy of groove A"},
+  {"name": "climax B", "from": 109.328, "to": 120.249, "pulse": false, "energy": 1.0, "note": "exact copy of climax A, percussion almost out"},
+  {"name": "break B", "from": 120.249, "to": 125.695, "pulse": true, "energy": 0.61, "note": "thin and bright again"},
+  {"name": "final chords", "from": 125.695, "to": 131.156, "pulse": false, "energy": 0.93, "note": "last loud E minor phrase, few attacks"},
+  {"name": "ending", "from": 131.156, "to": 140.042, "pulse": false, "energy": 0.1, "note": "held E major chord, fades to silence by about 135 s"}
+ ],
+ "chords": [[0.115, null], [1.48, "D"], [2.845, null], [6.941, "D"], [8.306, null], [11.036, "Am"], [12.401, null], [13.767, "C"], [15.132, null], [16.497, "A"], [17.862, null], [21.958, "E"], [23.323, null], [27.418, "Em"], [28.783, null], [30.148, "D"], [31.514, null], [32.879, "Em"], [34.244, null], [35.609, "G"], [36.974, null], [39.705, "E"], [41.07, null], [47.896, "Am"], [49.261, "Em"], [50.626, null], [53.356, "B"], [54.721, "Em"], [57.452, "B"], [58.817, null], [60.182, "Em"], [62.912, null], [64.277, "B"], [65.643, null], [76.564, "Am"], [77.929, null], [79.294, "C"], [80.659, null], [87.485, "E"], [88.85, null], [92.946, "Em"], [94.311, null], [95.676, "D"], [97.041, null], [98.406, "Em"], [99.772, null], [105.232, "E"], [106.597, null], [113.423, "Am"], [114.788, "Em"], [116.154, null], [118.884, "B"], [120.249, "Em"], [122.965, "B"], [124.33, null], [125.695, "Em"], [128.426, null], [129.791, "B"], [131.156, "E"], [134.0, null]],
+ "accents": [[11.036, 0.76], [43.8, 0.74], [60.182, 0.79], [76.564, 0.76], [92.946, 0.45], [109.328, 0.73], [125.695, 1.0]],
+ "confidence": {"grid": 0.93, "downbeat": 0.75, "chords": 0.5},
+ "audit": "A steady 4/4 at 87.9 bpm with sixteenths. Bars 28 to 44 are an edited copy of bars 4 to 20, exactly 96 beats later, which fixes the tempo; the splice after it is about 15 ms early, hence the small step at beat 176. The players lean up to 20 ms either side of the constant grid. In the climaxes the percussion nearly stops: the grid still runs true through them but is not audible, so pulse is false there."
+}

@@ -1,0 +1,19 @@
+{
+ "track": 1,
+ "key": null,
+ "meter": 4,
+ "division": 2,
+ "anchors": [[0, 0.244], [50, 27.519]],
+ "sections": [
+  {"name": "drum intro", "from": 0.0, "to": 13.336, "pulse": true, "energy": 0.64, "note": "dry percussion on every half beat, short stabs around E and F"},
+  {"name": "low chords", "from": 13.336, "to": 27.519, "pulse": true, "energy": 0.87, "note": "the same percussion under long loud F and C# chords"},
+  {"name": "open strings", "from": 27.519, "to": 45.019, "pulse": false, "energy": 0.65, "note": "percussion stops for good; slow free chords around B and E"},
+  {"name": "rise", "from": 45.019, "to": 55.88, "pulse": false, "energy": 0.83, "note": "D# major, growing"},
+  {"name": "climax", "from": 55.88, "to": 61.486, "pulse": false, "energy": 1.0, "note": "loudest passage, A# and D#, then A major"},
+  {"name": "fade", "from": 61.486, "to": 71.236, "pulse": false, "energy": 0.1, "note": "C# major held and fading, silent from about 67 s"}
+ ],
+ "chords": [[0.244, null], [1.335, "C"], [2.426, null], [8.972, "F"], [10.063, "C"], [11.154, null], [13.336, "F"], [14.427, null], [15.518, "C#"], [17.7, null], [35.442, "D#"], [36.153, "B"], [38.486, null], [39.837, "G"], [40.945, null], [43.197, "B"], [45.019, "D#"], [49.403, null], [51.671, "D#"], [58.156, null], [59.104, "A"], [61.486, "C#"], [66.5, null]],
+ "accents": [[0.2445, 0.5], [8.972, 0.6], [30.94, 0.4], [39.837, 0.4], [45.019, 0.6], [56.074, 1.0]],
+ "confidence": {"grid": 0.97, "downbeat": 0.6, "chords": 0.4},
+ "audit": "Two halves. Until about 27.5 s dry percussion plays steady half beats at 110 bpm, locked to within a few ms. Then the percussion stops and slow free chords follow; no pulse could be proven there, so do not carry the grid on. The 4/4 downbeat rests on chord changes and an 8 beat pattern, so it could be two beats out."
+}

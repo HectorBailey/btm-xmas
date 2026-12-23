@@ -1,0 +1,47 @@
+{
+ "track": 17,
+ "key": null,
+ "meter": 4,
+ "anchors": [],
+ "sections": [
+  {"name": "E cells", "from": 0.0, "to": 33.441, "pulse": false, "energy": 1.0, "note": "E major pedal, a metal or drum hit every 8.35 s"},
+  {"name": "D# cells", "from": 33.441, "to": 58.477, "pulse": false, "energy": 0.98, "note": "the same material a semitone lower"},
+  {"name": "turn", "from": 58.477, "to": 67.093, "pulse": false, "energy": 0.96, "note": "hit, then the pedal sinks to D"},
+  {"name": "last hit", "from": 67.093, "to": 77.819, "pulse": false, "energy": 0.71, "note": "the loudest hit, ringing out to silence"}
+ ],
+ "chords": [
+  [0.0, null],
+  [2.364, "E"],
+  [12.981, null],
+  [20.93, "E"],
+  [33.441, null],
+  [35.172, "D#"],
+  [49.149, null],
+  [54.1, "D#"],
+  [58.477, null],
+  [63.698, "D"],
+  [67.093, null]
+ ],
+ "accents": [
+  [0.05, 1.0],
+  [2.364, 0.59],
+  [4.738, 0.61],
+  [8.386, 1.0],
+  [11.514, 0.5],
+  [16.745, 1.0],
+  [22.266, 0.37],
+  [25.085, 1.0],
+  [27.282, 0.51],
+  [33.441, 1.0],
+  [36.463, 0.47],
+  [41.779, 1.0],
+  [45.699, 0.35],
+  [50.138, 1.0],
+  [53.173, 0.53],
+  [58.477, 1.0],
+  [63.698, 0.41],
+  [67.093, 1.0]
+ ],
+ "confidence": {"grid": 0, "downbeat": 0, "chords": 0.6},
+ "audit": "Dark loop: low E pedal for four cells, D# for three, then D, with a sharp hit every 8.35 s (the last one comes 0.26 s late). The hits are exact to a few ms and are the best places for a bell; nothing between them keeps a beat. The pedal chords are clearly major but the melody above rubs against them, worst from 13 to 21 s and 49 to 54 s, which have no chord."
+}

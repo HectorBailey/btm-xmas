@@ -1,0 +1,42 @@
+{
+ "track": 14,
+ "key": null,
+ "meter": 4,
+ "anchors": [],
+ "sections": [
+  {"name": "lone line", "from": 0.0, "to": 6.368, "pulse": false, "energy": 0.53, "note": "a single soft high line, slow"},
+  {"name": "low murmur", "from": 6.368, "to": 25.116, "pulse": false, "energy": 0.9, "note": "low rumble joins, brass-like long notes"},
+  {"name": "high strings", "from": 25.116, "to": 50.19, "pulse": false, "energy": 1.0, "note": "bright strings enter, slow melody in long notes over the rumble"},
+  {"name": "hits", "from": 50.19, "to": 62.0, "pulse": false, "energy": 0.88, "note": "four big booms at 50.2, 53.4, 57.5 and 60.7 s"},
+  {"name": "thin", "from": 62.0, "to": 84.134, "pulse": false, "energy": 0.78, "note": "high held notes fade over rumble"},
+  {"name": "last murmur", "from": 84.134, "to": 94.642, "pulse": false, "energy": 0.7, "note": "low murmur swells once and stops"}
+ ],
+ "chords": [
+  [0.0, null]
+ ],
+ "accents": [
+  [1.926, 0.47],
+  [7.536, 0.51],
+  [12.931, 0.66],
+  [21.211, 0.41],
+  [25.116, 0.73],
+  [27.03, 0.8],
+  [30.542, 0.7],
+  [34.182, 0.63],
+  [37.63, 0.82],
+  [40.755, 0.78],
+  [44.117, 0.67],
+  [47.37, 0.98],
+  [50.19, 1.0],
+  [53.44, 1.0],
+  [57.492, 0.97],
+  [60.698, 1.0],
+  [63.992, 0.76],
+  [68.081, 0.44],
+  [76.245, 0.32],
+  [84.134, 0.63],
+  [87.409, 0.54]
+ ],
+ "confidence": {"grid": 0, "downbeat": 0, "chords": 0},
+ "audit": "Ambient piece: a lone high line, low rumble, then bright strings and four booms. No pulse was found by any test. The low rumble is noise-like and the upper notes make clusters without thirds, so no chord is named; use the accents only, with neutral or unpitched sounds."
+}

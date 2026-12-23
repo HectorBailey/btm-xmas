@@ -1,0 +1,21 @@
+{
+ "track": 3,
+ "key": "E minor",
+ "meter": 4,
+ "anchors": [[0, 0.249], [140, 71.4535]],
+ "sections": [
+  {"name": "opening", "from": 0.0, "to": 8.387, "pulse": true, "energy": 0.86, "note": ""},
+  {"name": "quiet answer", "from": 8.387, "to": 12.455, "pulse": true, "energy": 0.2, "note": "sudden drop in level"},
+  {"name": "build", "from": 12.455, "to": 24.662, "pulse": false, "energy": 0.89, "note": "loud, but attacks sit up to 50 ms ahead of the grid; keep bells off"},
+  {"name": "bright phrase", "from": 24.662, "to": 32.8, "pulse": true, "energy": 0.82, "note": ""},
+  {"name": "main theme", "from": 32.8, "to": 45.006, "pulse": true, "energy": 0.96, "note": "clearest beat in the track"},
+  {"name": "soft theme", "from": 45.006, "to": 53.144, "pulse": true, "energy": 0.29, "note": "3 dB softer, repeats every 8 beats"},
+  {"name": "low passage", "from": 53.144, "to": 61.281, "pulse": false, "energy": 0.67, "note": "low notes, few clear attacks"},
+  {"name": "last push", "from": 61.281, "to": 69.419, "pulse": true, "energy": 1.0, "note": "loudest stretch"},
+  {"name": "tail", "from": 69.419, "to": 75.7, "pulse": false, "energy": 0.05, "note": "last notes ring out, then silence"}
+ ],
+ "chords": [[0.249, null], [1.266, "Cm"], [2.283, "Am"], [3.301, null], [6.352, "D#"], [7.369, null], [9.404, "Em"], [12.455, null], [13.473, "C"], [17.542, null], [20.593, "B"], [24.662, "Bm"], [25.679, null], [27.714, "F#m"], [28.731, "Bm"], [29.748, "A#m"], [32.8, "C"], [34.834, "D#"], [35.851, null], [36.868, "Dm"], [37.886, null], [41.955, "Fm"], [42.972, null], [43.989, "C"], [45.006, "F"], [47.041, null], [49.075, "F"], [51.109, null], [53.144, "E"], [55.178, "C"], [56.195, "Em"], [57.213, "E"], [59.247, null], [61.281, "C"], [65.35, "Em"], [69.419, null]],
+ "accents": [[8.387, 0.85], [32.8, 1.0], [44.498, 0.6], [65.35, 0.99]],
+ "confidence": {"grid": 0.65, "downbeat": 0.65, "chords": 0.5},
+ "audit": "A steady four at 117.97, in E minor. One constant tempo fits every part of the track and beats a flexible one on held-out onsets, but players' attacks spread widely (median 18 ms), so this is the loosest of the four. Beat 1 rests on chord starts every 4 and 8 beats. Two passages are marked as no pulse."
+}

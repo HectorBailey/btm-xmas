@@ -1,0 +1,23 @@
+{
+ "track": 5,
+ "key": "A minor",
+ "meter": 4,
+ "anchors": [[0, 0.1143], [244, 115.4163]],
+ "sections": [
+  {"name": "intro", "from": 0.0, "to": 11.455, "pulse": true, "energy": 0.2, "note": "soft and clear, almost no bass"},
+  {"name": "theme", "from": 11.455, "to": 22.797, "pulse": true, "energy": 0.69, "note": "bass enters"},
+  {"name": "theme, new key", "from": 22.797, "to": 34.138, "pulse": true, "energy": 0.8, "note": ""},
+  {"name": "swell", "from": 34.138, "to": 49.259, "pulse": true, "energy": 0.92, "note": ""},
+  {"name": "bright theme", "from": 49.259, "to": 61.073, "pulse": true, "energy": 0.97, "note": "high parts at their brightest"},
+  {"name": "shifted bars", "from": 61.073, "to": 71.942, "pulse": true, "energy": 0.82, "meter": 4, "note": "bars start one beat later than the main count; count from this border; last bar has 3 beats"},
+  {"name": "full theme", "from": 71.942, "to": 83.283, "pulse": true, "energy": 0.96, "meter": 4, "note": "main bar count resumes"},
+  {"name": "easing", "from": 83.283, "to": 98.405, "pulse": true, "energy": 0.92, "note": "attacks spread, light bells only"},
+  {"name": "last climax", "from": 98.405, "to": 105.965, "pulse": true, "energy": 1.0, "note": "clearest hits"},
+  {"name": "loose bars", "from": 105.965, "to": 113.526, "pulse": false, "energy": 0.99, "note": "loud, but attacks do not sit on the grid"},
+  {"name": "tail", "from": 113.526, "to": 121.7, "pulse": false, "energy": 0.05, "note": "last notes ring out, then silence"}
+ ],
+ "chords": [[0.114, "Am"], [2.95, "Dm"], [3.895, "Am"], [6.73, "Dm"], [7.675, "C"], [8.62, "Dm"], [9.565, "E"], [11.455, "Am"], [12.401, null], [14.291, "Dm"], [15.236, "Am"], [18.071, "Dm"], [19.016, "C"], [19.961, "Dm"], [20.906, "E"], [22.797, "C#m"], [28.467, null], [29.412, "C#m"], [30.357, null], [32.248, "C#m"], [33.193, null], [34.138, "G#m"], [35.083, null], [36.028, "D#m"], [36.973, null], [40.754, "C#m"], [41.699, "Am"], [43.589, "C"], [44.534, null], [49.259, "C#"], [52.095, null], [53.04, "C#"], [55.875, null], [56.82, "C#"], [57.765, null], [61.073, "Dm"], [63.908, null], [64.854, "Dm"], [67.689, null], [72.887, "Dm"], [73.832, null], [75.722, "Dm"], [76.667, null], [78.557, "A"], [79.503, "Dm"], [80.448, null], [82.338, "C"], [83.283, "Gm"], [84.228, null], [85.173, "C"], [87.063, null], [88.008, "Gm"], [88.954, "C"], [89.899, null], [90.844, "A#"], [91.789, null], [92.734, "Dm"], [93.679, null], [98.405, "G#m"], [99.35, null], [100.295, "D#m"], [101.24, "C#m"], [102.185, null], [105.965, "Em"], [107.856, null]],
+ "accents": [[19.016, 0.6], [47.369, 0.78], [61.073, 0.85], [71.942, 1.0], [88.008, 0.67], [99.822, 0.76]],
+ "confidence": {"grid": 0.9, "downbeat": 0.8, "chords": 0.5},
+ "audit": "A steady four at a constant 126.97, in A minor, mixing halves and thirds of the beat. A copied passage 136 beats later agrees with the grid to about 4 ms. From 61.1 to 71.9 s the bars start one beat late, as its section's own 'meter' field tells. The last loud bars do not sit on the grid."
+}
