@@ -25,6 +25,9 @@ VERSION = "0.1"
 # In load order of the parts. A feature that fails stops the build unless --skip names it.
 FEATURES = ["hats", "elves", "lights", "trees", "presents", "dgun", "select", "music", "snow", "settle"]
 
+# The game and its display each number the units, sounds and more from these, and must read the same ones (btm's specs/mods.md, 2).
+SHARED = (".TDF", ".FBI", ".COB", ".OTA", ".TNT")
+
 
 def default_store() -> Path:
     env = os.environ.get("BTM_MOD_STORE")
@@ -61,6 +64,8 @@ def manifest(features: dict[str, list[Part]]) -> bytes:
     for feature, p in ((f, p) for f, parts in features.items() for p in parts):
         unsynced = {"synced": False, "when": feature}
         if p.kind == "data":
+            if fold(p.path).endswith(SHARED):
+                raise SystemExit(f"{feature} makes {p.path}, a definition file, which no client mod may change")
             if fold(p.path) in seen:
                 raise SystemExit(f"two features both make {p.path}")
             seen.add(fold(p.path))

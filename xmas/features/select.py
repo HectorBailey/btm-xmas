@@ -1,7 +1,8 @@
 """Clicking a unit jingles: sleigh bells and a few notes of a little bell over the unit's own sound, which is quieter.
 
-The files the units speak with are shared (kccorsel.wav is also Core's "unit complete"), so none is replaced: each
-selection sound gets a new file, and gamedata/sound.tdf is changed in its select entries only.
+A client mod may not change gamedata/sound.tdf, which says who speaks with which file, so the files themselves are replaced.
+Some are shared: many units also answer an order with theirs, and kccorsel.wav is Core's "unit complete" too, and those jingle
+as well. A file that a unit at work or the game's own buttons play is left alone, as it would jingle over and over.
 """
 
 from __future__ import annotations
@@ -16,7 +17,10 @@ from ..context import Context, Part, data
 
 TABLE = "gamedata/sound.tdf"
 RATE = audio.RATE
-ENTRY = re.compile(rb"(?im)^([ \t]*select\d*[ \t]*=[ \t]*)([^;\r\n]*?)([ \t]*;)")
+ALL = "gamedata/allsound.tdf"
+ENTRY = re.compile(rb"(?im)^[ \t]*select\d*[ \t]*=[ \t]*([^;\r\n]*?)[ \t]*;")
+KEPT = re.compile(rb"(?im)^[ \t]*working\d*[ \t]*=[ \t]*([^;\r\n]*?)[ \t]*;")
+NAMED = re.compile(rb"(?i)\bsound[ \t]*=[ \t]*([^;\r\n]*?)[ \t]*;")
 
 # Semitones above the root, and the time between the notes. All are this mod's own but the first two, the opening of
 # "Jingle Bells" (James Pierpont, 1857), which is in the public domain.
@@ -72,8 +76,8 @@ def blend(name: str, x: np.ndarray, target: float) -> np.ndarray:
 
 def build(ctx: Context) -> list[Part]:
     table = ctx.read(TABLE)
-    names = sorted({m[2].decode("latin-1").lower() for m in ENTRY.finditer(table)} - {""})
-    new = {n: f"xmsel{i:03d}" for i, n in enumerate(names)}
+    names = {m[1].decode("latin-1").lower() for m in ENTRY.finditer(table)} - {""}
+    names = sorted(names - {m[1].decode("latin-1").lower() for m in KEPT.finditer(table)} - {m[1].decode("latin-1").lower() for m in NAMED.finditer(ctx.read(ALL))})
     parts, sounds = [], {}
     for n in names:
         if ctx.exists(f"sounds/{n}.wav"):
@@ -81,8 +85,6 @@ def build(ctx: Context) -> list[Part]:
             sounds[n] = audio.resample(x, rate, RATE)
     usual = float(np.median([audio.peak_loudness(x, RATE) for x in sounds.values()]))
     for n in names:
-        if ctx.exists(f"sounds/{new[n]}.wav"):
-            raise ValueError(f"the game already has a sounds/{new[n]}.wav")
         if n in sounds:
             out = blend(n, sounds[n], audio.peak_loudness(sounds[n], RATE))
         else:
@@ -90,10 +92,5 @@ def build(ctx: Context) -> list[Part]:
             out = jingle(n, 84, 1.0)
             out *= 10 ** ((usual - 4 - audio.peak_loudness(out, RATE)) / 20)
             out *= min(1, 0.95 / np.abs(out).max())
-        parts.append(data(f"sounds/{new[n]}.wav", audio.write_wav(out)))
-
-    def renamed(m: re.Match) -> bytes:
-        old = m[2].decode("latin-1").lower()
-        return m[1] + new[old].encode() + m[3] if old else m[0]
-
-    return [data(TABLE, ENTRY.sub(renamed, table)), *parts]
+        parts.append(data(f"sounds/{n}.wav", audio.write_wav(out)))
+    return parts

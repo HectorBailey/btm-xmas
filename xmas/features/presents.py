@@ -1,7 +1,7 @@
 """Bombs and missiles are flying Christmas presents, with a trail of twinkling sparkles.
 
-A weapon file names the model of a shot, which only the picture uses (btm's specs/weapons.md, "Not done"), so each bomb and
-missile is given one of the models made here and nothing else of its weapon changes. No existing model is touched.
+The models that bombs and missiles fly as are replaced; the weapon files, which name them, are only read. A client mod must
+leave definition files alone: the display numbers the sounds from them, and a changed one made every weapon play another's.
 
 The game draws a shot (specs/presentation-battle.md, 4.D.5, and specs/host-display.md, 4.7) as its model's root piece and,
 over it while a missile's motor burns, the root's first child. It has no depth and no light here, and leaves out the faces
@@ -16,6 +16,7 @@ from __future__ import annotations
 import math
 import re
 import struct
+from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
 
@@ -32,7 +33,7 @@ class Look:
     dots: int  # the pattern on the paper of the grand presents
 
 
-# A weapon has the look of its number, so that a unit's two launchers, and most neighbours in a battle, differ.
+# Each model has the next look, so weapons that fly as different models differ.
 LOOKS = (
     Look((249, 201, 203), (208, 209), 255),  # red with gold
     Look((234, 235, 236), (249, 202), 255),  # green with red
@@ -96,34 +97,22 @@ def _integer(text: str) -> int:
 # The weapon files.
 
 
-@dataclass
-class Record:
-    name: str
-    keys: dict[str, str]
-    models: list[tuple[int, int]]  # where the values of its model keys are in the file
-
-
-def records(content: bytes) -> list[Record]:
-    """The weapons of a TDF file (specs/weapons.md, "The TDF text")."""
-    # A comment reads as blanks, which leave every offset where it is.
-    text = re.sub(r"//[^\n]*|/\*.*?\*/", lambda m: " " * len(m.group()), content.decode("latin-1"), flags=re.DOTALL)
-    out: list[Record] = []
+def records(content: bytes) -> list[dict[str, str]]:
+    """The keys of each weapon of a TDF file (specs/weapons.md, "The TDF text")."""
+    text = re.sub(r"//[^\n]*|/\*.*?\*/", " ", content.decode("latin-1"), flags=re.DOTALL)
+    out: list[dict[str, str]] = []
     depth = 0
     for m in re.finditer(r"\[([^\]]*)\]\s*\{|(\})|([^=;{}\[\]]+)=([^;]*);", text):
         if m.group(1) is not None:
             if depth == 0:
-                out.append(Record(m.group(1).strip(), {}, []))
+                out.append({})
             depth += 1
         elif m.group(2):
             depth -= 1
             if depth < 0:
                 break
         elif depth == 1:
-            key, value = m.group(3).strip().lower(), m.group(4)
-            out[-1].keys[key] = value.strip()
-            if key == "model":
-                start = m.start(4) + len(value) - len(value.lstrip())
-                out[-1].models.append((start, start + len(value.strip())))
+            out[-1][m.group(3).strip().lower()] = m.group(4).strip()
     return out
 
 
@@ -293,37 +282,28 @@ def gaf(entries: list[tuple[str, list[tuple[int, int, bytes]]]]) -> bytes:
 
 
 def build(ctx: Context) -> list[Part]:
-    parts = []
-    used: set[tuple[Kind, int]] = set()
+    kinds: dict[str, Counter[Kind]] = {}
+    others: set[str] = set()
     for file in ctx.list("weapons"):
         if not file.endswith(".tdf"):
             continue
-        content = ctx.read(f"weapons/{file}")
-        changes = []
-        for record in records(content):
-            kind = kind_of(record.keys)
-            if kind is None:
-                continue
-            number = _integer(record.keys.get("id", "")) % len(LOOKS)
-            used.add((kind, number))
-            changes += [(start, end, model_name(kind, number)) for start, end in record.models]
-        for start, end, name in sorted(changes, reverse=True):
-            content = content[:start] + name.encode() + content[end:]
-        if changes:
-            parts.append(data(f"weapons/{file}", content))
-    order = sorted(used, key=lambda u: (u[0].name, u[1]))
+        for keys in records(ctx.read(f"weapons/{file}")):
+            model = keys.get("model", "").lower()
+            kind = kind_of(keys)
+            if kind:
+                kinds.setdefault(model, Counter())[kind] += 1
+            elif model:
+                others.add(model)
+    # Each model is one present, of the kind most of its weapons ask for; one that a torpedo or a shell shares stays as it is.
+    chosen = {model: count.most_common(1)[0][0] for model, count in sorted(kinds.items()) if model not in others}
+    looks = {model: i % len(LOOKS) for i, model in enumerate(chosen)}
+    used = sorted({(kind, looks[model]) for model, kind in chosen.items()}, key=lambda u: (u[0].name, u[1]))
     entries = [
         (texture_name(kind, number, side), [paper(kind, LOOKS[number], side)])
-        for kind, number in order
+        for kind, number in used
         for side in ("lid", "front", "side")
     ]
     for i in range(len(TWINKLE)):
         colours = TWINKLE[i:] + TWINKLE[:i]
         entries.append((f"xgspark{i}", [(8, 8, bytes([c]) * 64) for c in colours]))
-    parts.append(data(TEXTURES, gaf(entries)))
-    parts += [data(f"objects3d/{model_name(kind, number)}.3do", present(kind, number)) for kind, number in order]
-    return parts
-
-
-def model_name(kind: Kind, number: int) -> str:
-    return f"xmasgft{kind.name}{number}"
+    return [data(TEXTURES, gaf(entries))] + [data(f"objects3d/{model}.3do", present(kind, looks[model])) for model, kind in chosen.items()]
