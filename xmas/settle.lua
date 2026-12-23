@@ -12,10 +12,12 @@ local FRESH = 1200
 local floor, min, max, abs = math.floor, math.min, math.max, math.abs
 local width, depth, sea
 local kept, count = {}, 0
-local names = {}
+local images = {}
 for shape = 1, 4 do
-  for level = 1, 12 do names[shape * 16 + level] = ("anims/xmassnow.gaf:snow%d:%d"):format(shape, level - 1) end
+  for level = 1, 12 do images[shape * 16 + level] = Image.gaf("anims/xmassnow.gaf", "snow" .. shape, level - 1) end
 end
+local half_w, half_h = Image.size(images[17])
+half_w, half_h = half_w // 2, half_h // 2
 
 local function hash(x, z)
   local h = x * 374761393 + z * 668265263
@@ -37,11 +39,12 @@ end
 local function patch(i, j)
   local r = hash(i + 911, j + 353)
   local x, z = i * APART + 8 + (r & 15), j * APART + 8 + (r >> 4)
-  local h = Ground.height(x, z)
-  if not h then return 0 end
+  if x >= width or z >= depth then return 0 end
+  local h = Map.height(x, z)
   local low, high = h, h
   for k = 0, 3 do
-    local n = Ground.height(x + (k == 0 and 32 or k == 1 and -32 or 0), z + (k == 2 and 32 or k == 3 and -32 or 0)) or h
+    -- a place off the map has the height of its edge
+    local n = Map.height(x + (k == 0 and 32 or k == 1 and -32 or 0), z + (k == 2 and 32 or k == 3 and -32 or 0))
     low, high = min(low, n), max(high, n)
   end
   -- a patch reaches over its neighbours, so one beside the water stays away too
@@ -51,23 +54,26 @@ local function patch(i, j)
   return 1 | x << 1 | (z - h // 2 + 256) << 17 | need << 33 | (r % 4 + 1) << 41
 end
 
-Mod.on("DrawGround", function(view)
+Client.on("drawground", function()
+  local view = UI.state()
   if not width then
-    width, depth = Ground.size()
-    sea = Ground.sea()
+    width, depth, sea = Map.size()
+    width, depth = 16 * width, 16 * depth
   end
-  local cover = FIRST + (DEEP - FIRST) * min(1, view.tick / LONG)
-  local vx, vy = view.left - view.x, view.top - view.y
-  local w, h = view.right - view.left, view.bottom - view.top
-  local i0, i1 = max(0, (view.x - 48) // APART), min(width // APART - 1, (view.x + w + 48) // APART)
+  local cover = FIRST + (DEEP - FIRST) * min(1, Client.tick() / LONG)
+  local vx, vy = view.viewX - view.scrollX - half_w, view.viewY - view.scrollZ - half_h
+  local w, h = view.viewW, view.viewH
+  local i0, i1 = max(0, (view.scrollX - 48) // APART), min(width // APART - 1, (view.scrollX + w + 48) // APART)
   -- high ground is drawn up to 127 pixels further up
-  local j0, j1 = max(0, (view.y - 48) // APART), min(depth // APART - 1, (view.y + h + 176) // APART)
+  local j0, j1 = max(0, (view.scrollZ - 48) // APART), min(depth // APART - 1, (view.scrollZ + h + 176) // APART)
 
   if count > 24000 then
     kept, count = {}, 0
     collectgarbage()
   end
-  local fresh, sprite = 0, Draw.sprite
+  local fresh = 0
+  -- where each picture goes, so that one call lays all of its patches
+  local xs, ys = {}, {}
   for j = j0, j1 do
     local row = j * 4096
     for i = i0, i1 do
@@ -80,9 +86,17 @@ Mod.on("DrawGround", function(view)
       if p and p ~= 0 then
         local level = min(12, (cover - (p >> 33 & 255)) // 9 + 1)
         if level > 0 then
-          sprite(names[(p >> 41) * 16 + floor(level)], (p >> 1 & 65535) + vx, (p >> 17 & 65535) - 256 + vy)
+          local k = (p >> 41) * 16 + floor(level)
+          local x = xs[k]
+          if not x then
+            x = {}
+            xs[k], ys[k] = x, {}
+          end
+          local n = #x + 1
+          x[n], ys[k][n] = (p >> 1 & 65535) + vx, (p >> 17 & 65535) - 256 + vy
         end
       end
     end
   end
+  for k, x in pairs(xs) do Draw.images(images[k], x, ys[k]) end
 end)

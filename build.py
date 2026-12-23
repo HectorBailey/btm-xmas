@@ -23,7 +23,7 @@ from xmas.context import Context, Part
 NAME = "Christmas"
 VERSION = "0.1"
 # In load order of the parts. A feature that fails stops the build unless --skip names it.
-FEATURES = ["hats", "elves", "lights", "trees", "presents", "snowballs", "dgun", "select", "music", "snow", "settle"]
+FEATURES = ["hats", "elves", "lights", "trees", "presents", "snowballs", "dgun", "select", "music", "snow", "settle", "selection"]
 
 # The game and its display each number the units, sounds and more from these, and must read the same ones (btm's specs/mods.md, 2).
 SHARED = (".TDF", ".FBI", ".COB", ".OTA", ".TNT")
@@ -81,7 +81,7 @@ def manifest(features: dict[str, list[Part]]) -> bytes:
     switches = [{"name": f, "type": "bool", "default": True, "scope": "client"} for f in features]
     doc = {"format": 1, "name": NAME, "version": VERSION, "parts": entries, "settings": switches}
     if any(e["kind"] == "lua" for e in entries):
-        doc["requires"] = {"lua": 1}
+        doc["requires"] = {"client_lua": 1}
     return (json.dumps(doc, indent=1) + "\n").encode()
 
 
