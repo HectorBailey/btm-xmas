@@ -3,6 +3,8 @@
 Both sides' D-Guns play sounds/disigun1.wav (weapons/weapons.tdf) and nothing else in the game does, so the file is
 replaced: the voice, over the game's own zap. The voice is the recording assets/hohoho.wav, which is not in the repository;
 without it, one made here from nothing (a glottal source through the formants of "oh") stands in.
+The D-Gun's explosion, sounds/xplomas2.wav, is also its own. It is as loud as the voice and starts again at every hit, which
+left only the first "ho" to be heard, so a soft thump takes its place.
 """
 
 from __future__ import annotations
@@ -17,6 +19,7 @@ from .. import audio
 from ..context import Context, Part, data
 
 SOUND = "sounds/disigun1.wav"
+HIT = "sounds/xplomas2.wav"
 RECORDING = Path(__file__).parents[2] / "assets" / "hohoho.wav"
 RATE = audio.RATE
 
@@ -107,18 +110,43 @@ def recording() -> np.ndarray:
     return audio.resample(x, rate, RATE)
 
 
+def even(ho: np.ndarray) -> np.ndarray:
+    """The voice with its quieter syllables brought up to the loudest, so that all three carry."""
+    n = int(0.12 * RATE)
+    power = np.convolve(ho**2, np.ones(n) / n, "same")
+    level = np.sqrt(power / power.max())
+    # quiet moments between the syllables are not raised
+    gain = np.where(level > 0.25, np.clip(0.9 / np.maximum(level, 1e-6), 1, 2), 1)
+    m = int(0.06 * RATE)
+    return ho * np.convolve(np.pad(gain, m, "edge"), np.ones(m) / m, "same")[m:-m]
+
+
 def mix(zap: np.ndarray, rate: int) -> np.ndarray:
-    """The voice over the zap, as loud as the zap was alone or a little more: it has words to carry."""
+    """The voice, a little louder than the zap was alone, over a start of the zap that is gone by the second syllable."""
     zap = audio.resample(zap, rate, RATE)
     out = np.zeros(max(int(LENGTH * RATE), len(zap)))
     was = audio.peak_loudness(zap, RATE)
-    ho = recording()
-    audio.add(out, ho, 0, 10 ** ((was + 1 - audio.peak_loudness(ho, RATE)) / 20))
-    audio.add(out, zap, 0, 10 ** (-9 / 20))
-    peak = np.abs(out).max()
-    return out * min(1, 0.95 / peak)
+    ho = even(recording())
+    audio.add(out, ho, 0, 10 ** ((was + 2.5 - audio.peak_loudness(ho, RATE)) / 20))
+    fade = np.clip(1 - np.arange(len(zap)) / (0.4 * RATE), 0, 1)
+    audio.add(out, zap * fade, 0, 10 ** (-14 / 20))
+    return audio.limit(out, RATE, 0.95)
+
+
+def thump(boom: np.ndarray, rate: int) -> np.ndarray:
+    """The start of the explosion alone, dull and quiet: it sounds again for everything the shot goes through, over the voice."""
+    boom = audio.resample(boom, rate, RATE)[: int(0.45 * RATE)]
+    boom = signal.lfilter(*signal.butter(2, 350, fs=RATE), boom)
+    boom *= np.linspace(1, 0, len(boom)) ** 1.5
+    return boom * 10 ** ((to_usual(boom) - 13) / 20)
+
+
+def to_usual(x: np.ndarray) -> float:
+    """What brings x to the usual loudness of the game's effects (dB)."""
+    return -12 - audio.peak_loudness(x, RATE)
 
 
 def build(ctx: Context) -> list[Part]:
     rate, zap = audio.read_wav(ctx.read(SOUND))
-    return [data(SOUND, audio.write_wav(mix(zap, rate)))]
+    boom_rate, boom = audio.read_wav(ctx.read(HIT))
+    return [data(SOUND, audio.write_wav(mix(zap, rate))), data(HIT, audio.write_wav(thump(boom, boom_rate)))]
