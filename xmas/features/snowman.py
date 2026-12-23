@@ -1,32 +1,23 @@
-"""Builds the Snowman, a robot guard tower for Arm and Core, as a mod of its own.
+"""The Snowman, a robot guard tower for Arm and Core.
 
-    uv run snowman.py --game ~/.rwe/Data
-
-It prints the mod's digest, which btm-playtest takes as --mod-set. A new unit changes the match, so unlike the Christmas mod
-every player must have this one. He is made here from the player's own game files: the light laser tower's definition with his own
-numbers, the Peewee's bullets, and a model and a script of his own, in which he fires from one arm and the other and turns with it.
+A new unit changes the match, so these are the only parts of the mod that every player's game must have. He is made here from the
+player's own game files: the light laser tower's definition with his own numbers, the Peewee's bullets, and a model and a script
+of his own, in which he fires from one arm and the other and turns with it.
 """
 
 from __future__ import annotations
 
-import argparse
-import json
 import math
-import os
 import re
 import struct
-import sys
-from pathlib import Path
 
 import numpy as np
 
-from build import default_store, digest, put
-from xmas.context import Context, Part, data
-from xmas.features.presents import gaf
-from xmas.gaf import Gaf
-from xmas.model import Point, Shape, box, full_box, normal, outward
+from ..context import Context, Part, data
+from .presents import gaf
+from ..gaf import Gaf
+from ..model import Point, Shape, full_box, normal, outward
 
-NAME, VERSION = "Snowman", "0.1"
 SIDES = {"arm": ("ARM", "ARMSNOW"), "core": ("CORE", "CORSNOW")}
 # Weapon numbers and unit numbers that nothing in the game or its unit packs uses.
 WEAPON, WEAPON_ID = "SNOWMAN_EMG", 216
@@ -558,22 +549,3 @@ def build(ctx: Context) -> list[Part]:
             menu.append(f"[MENUENTRY{entry}]\n\t{{\n\tUNITMENU={prefix[:3]}{builder};\n\tMENU={page};\n\tBUTTON={place};\n\tUNITNAME={name};\n\t}}\n")
     parts.append(data("download/snowman.tdf", "\n".join(menu).encode()))
     return parts
-
-
-def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--game", type=Path, default=Path(os.environ.get("TA_DIR", Path.home() / ".ta")), help="the game directory")
-    ap.add_argument("--store", type=Path, default=default_store(), help="the mod store to write to")
-    args = ap.parse_args()
-    parts = build(Context(game_dir=args.game.expanduser(), cache_dir=Path(__file__).parent / ".cache"))
-    store = args.store.expanduser()
-    entries = [{"kind": "data", "digest": digest(p.data), "path": p.path} for p in parts]
-    for p in parts:
-        put(store, p.data)
-    doc = {"format": 1, "name": NAME, "version": VERSION, "parts": entries}
-    print(f"snowman: {len(parts)} files", file=sys.stderr)
-    print(put(store, (json.dumps(doc, indent=1) + "\n").encode()))
-
-
-if __name__ == "__main__":
-    main()

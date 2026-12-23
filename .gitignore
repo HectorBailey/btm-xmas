@@ -10,6 +10,8 @@ __pycache__/
 *.tnt
 *.hpi
 
+# the mod that is published
+!christmas/**
 # the recordings that the mod mixes in
 !assets/*.wav
 # the trailer and the pictures, without the sound samples

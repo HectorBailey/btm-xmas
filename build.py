@@ -2,10 +2,13 @@
 
     uv run build.py --game ~/.rwe/Data
 
-It prints the mod's digest, which btm-playtest takes as --client-mod: the mod only changes what one player sees and hears, so
-each player of a match may have it or not. Every feature has a switch of its own (--client-setting DIGEST:music=0 keeps the
-game's own tracks). play.sh builds the mod and starts the game with it. The mod's files are made here and never committed:
-they are edits of the game's own models, sounds and music.
+It prints the mod's digest, which btm-playtest takes as --mod-set. The Snowman is a new unit, so everyone in a match needs the
+mod; built with --skip snowman it only changes what one player sees and hears, and is a --client-mod. Every other feature has
+a switch of its own for each player: --client-setting DIGEST:music=0, or the game's mod menu (F10) for those made of scripts
+alone. play.sh builds the mod and starts the game with it.
+
+With --shareable the mod has only the features that hold none of the game's own models, sounds or pictures. That is the one in
+christmas/, which btm-lobby finds. The files of the whole mod are edits of the game's own, and are never committed.
 """
 
 from __future__ import annotations
@@ -16,14 +19,33 @@ import importlib
 import json
 import os
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 from xmas.context import Context, Part
 
 NAME = "Christmas"
-VERSION = "0.1"
-# In load order of the parts. A feature that fails stops the build unless --skip names it.
-FEATURES = ["hats", "elves", "lights", "trees", "presents", "snowballs", "dgun", "select", "music", "snow", "settle", "tracks", "selection"]
+VERSION = "1.0"
+# In load order of the parts, each with the name of its switch, which players see in the mod menu: those that the menu can
+# change during a match first. A feature that fails stops the build unless --skip names it.
+FEATURES = {
+    "snow": "falling_snow",
+    "settle": "snow_on_the_ground",
+    "tracks": "tracks_in_the_snow",
+    "nano": "red_and_green_nano_spray",
+    "selection": "stars_and_trees_on_selected",
+    "presents": "presents_for_bombs",
+    "dgun": "ho_ho_ho",
+    "hats": "santa_hats",
+    "elves": "elf_hats",
+    "lights": "lights_on_buildings",
+    "trees": "lights_on_trees",
+    "snowballs": "snowballs",
+    "select": "jingles",
+    "music": "music",
+    "snowman": "",
+}
+SHAREABLE = ("snow", "settle", "tracks", "nano", "selection", "presents", "dgun", "snowman")
 
 # The game and its display each number the units, sounds and more from these, and must read the same ones (btm's specs/mods.md, 2).
 SHARED = (".TDF", ".FBI", ".COB", ".OTA", ".TNT")
@@ -57,14 +79,19 @@ def fold(path: str) -> str:
     return path.replace("\\", "/").upper()
 
 
-def manifest(features: dict[str, list[Part]]) -> bytes:
-    """Every part is unsynced, so that no file reaches the simulation, and is used when its feature's switch is on."""
+def manifest(features: dict[str, list[Part]], new: Callable[[str], bool]) -> bytes:
+    """The Snowman's parts are the match's, and he has no switch. Every other part is unsynced, so that it never reaches the
+    simulation, and is used when its feature's switch is on. A file that is new to the game is there in any case, as nothing
+    but the feature uses it: the mod menu can't change a switch that a data part hangs on during a match."""
     entries = []
     seen = set()
     for feature, p in ((f, p) for f, parts in features.items() for p in parts):
-        unsynced = {"synced": False, "when": feature}
+        switch = FEATURES[feature]
+        unsynced = {"synced": False, "when": switch} if switch else {}
         if p.kind == "data":
-            if fold(p.path).endswith(SHARED):
+            if switch and new(p.path):
+                del unsynced["when"]
+            if switch and fold(p.path).endswith(SHARED):
                 raise SystemExit(f"{feature} makes {p.path}, a definition file, which no client mod may change")
             if fold(p.path) in seen:
                 raise SystemExit(f"two features both make {p.path}")
@@ -78,7 +105,7 @@ def manifest(features: dict[str, list[Part]]) -> bytes:
             raise SystemExit(f"unknown part kind {p.kind}")
     if len(entries) > 4096:
         raise SystemExit(f"{len(entries)} parts, and a mod holds at most 4096")
-    switches = [{"name": f, "type": "bool", "default": True, "scope": "client"} for f in features]
+    switches = [{"name": FEATURES[f], "type": "bool", "default": True, "scope": "client"} for f in features if FEATURES[f]]
     doc = {"format": 1, "name": NAME, "version": VERSION, "parts": entries, "settings": switches}
     if any(e["kind"] == "lua" for e in entries):
         doc["requires"] = {"client_lua": 1}
@@ -91,12 +118,13 @@ def main() -> None:
     ap.add_argument("--store", type=Path, default=default_store(), help="the mod store to write to")
     ap.add_argument("--only", action="append", default=[], help="build only this feature (may repeat)")
     ap.add_argument("--skip", action="append", default=[], help="leave this feature out (may repeat)")
+    ap.add_argument("--shareable", action="store_true", help="only the features that hold none of the game's own files")
     ap.add_argument("--out", type=Path, help="also write every data part as a plain file under this folder, to look at")
     args = ap.parse_args()
 
-    ctx = Context(game_dir=args.game.expanduser(), cache_dir=Path(__file__).parent / ".cache")
+    ctx = Context(game_dir=args.game.expanduser(), cache_dir=Path(__file__).parent / ".cache", options={"shareable": args.shareable})
     ctx.cache_dir.mkdir(exist_ok=True)
-    names = [f for f in FEATURES if (not args.only or f in args.only) and f not in args.skip]
+    names = [f for f in FEATURES if (not args.only or f in args.only) and f not in args.skip and (not args.shareable or f in SHAREABLE)]
     features: dict[str, list[Part]] = {}
     for name in names:
         feature = importlib.import_module(f"xmas.features.{name}")
@@ -113,7 +141,7 @@ def main() -> None:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(p.data)
     print(f"store: {store}", file=sys.stderr)
-    print(put(store, manifest(features)))
+    print(put(store, manifest(features, lambda path: not ctx.exists(path))))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,17 @@
+[snowman_dead]
+	{
+	world=All Worlds;
+	description=Melted Snowman;
+	category=corpses;
+	object=snowman_dead;
+	footprintx=2;
+	footprintz=2;
+	height=10;
+	blocking=0;
+	hitdensity=100;
+	metal=104;
+	damage=300;
+	reclaimable=1;
+	featurereclamate=smudge01;
+	seqnamereclamate=tree1reclamate;
+	}

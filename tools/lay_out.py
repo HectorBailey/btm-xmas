@@ -1,6 +1,6 @@
 """Writes a built mod out as a folder that can be published: mod.json and every file it names.
 
-    uv run tools/lay_out.py DIGEST out/publish/christmas
+    uv run tools/lay_out.py DIGEST christmas
 
 The folder is laid out as btm-lobby's docs/MOD_AUTHORS.md asks. The bytes are the store's own, so the digest stays the same.
 """
@@ -18,7 +18,7 @@ from build import default_store, digest
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("digest", help="the mod's digest, as build.py and snowman.py print it")
+    ap.add_argument("digest", help="the mod's digest, as build.py prints it")
     ap.add_argument("folder", type=Path, help="a folder that is empty or not there yet")
     ap.add_argument("--store", type=Path, default=default_store())
     args = ap.parse_args()

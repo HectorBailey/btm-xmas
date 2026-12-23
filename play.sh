@@ -5,8 +5,8 @@
 #     ./play.sh
 #     ./play.sh --no-music --fullscreen
 #
-# The Snowman unit (snowman.py) comes with it, as a mod that every player of a match needs; --no-snowman leaves him out, to play
-# with people who don't have him.
+# Everyone in a match needs the same mod, as it has a new unit, the Snowman; --no-snowman leaves him out, to play with people
+# who don't have the mod. In a match, F10 opens btm's mod menu, which switches the snow, tracks, nano spray and selection.
 #
 # GAME is the game directory (~/.rwe/Data) and BTM the btm checkout (../btm).
 set -eu
@@ -14,17 +14,35 @@ cd "$(dirname "$0")"
 game=${GAME:-$HOME/.rwe/Data}
 btm=${BTM:-../btm}/playtest/target/release/btm-playtest
 [ -x "$btm" ] || { echo "no $btm: build it with --features jit,mods" >&2; exit 1; }
-mod=$(uv run build.py --game "$game")
-snowman=$(uv run snowman.py --game "$game")
+skip= kind=--mod-set
+for a in "$@"; do
+  [ "$a" = --no-snowman ] && skip="--skip snowman" kind=--client-mod
+done
+# shellcheck disable=SC2086
+mod=$(uv run build.py --game "$game" $skip)
 n=$#
 while [ "$n" -gt 0 ]; do
   a=$1
   shift
   n=$((n - 1))
   case $a in
-  --no-hats|--no-elves|--no-lights|--no-trees|--no-dgun|--no-select|--no-music|--no-snow|--no-settle|--no-presents|--no-snowballs|--no-selection|--no-tracks) set -- "$@" --client-setting "$mod:${a#--no-}=0" ;;
-  --no-snowman) snowman= ;;
-  *) set -- "$@" "$a" ;;
+  --no-snowman) continue ;;
+  --no-snow) a=falling_snow ;;
+  --no-settle) a=snow_on_the_ground ;;
+  --no-tracks) a=tracks_in_the_snow ;;
+  --no-nano) a=red_and_green_nano_spray ;;
+  --no-selection) a=stars_and_trees_on_selected ;;
+  --no-presents) a=presents_for_bombs ;;
+  --no-dgun) a=ho_ho_ho ;;
+  --no-hats) a=santa_hats ;;
+  --no-elves) a=elf_hats ;;
+  --no-lights) a=lights_on_buildings ;;
+  --no-trees) a=lights_on_trees ;;
+  --no-snowballs) a=snowballs ;;
+  --no-select) a=jingles ;;
+  --no-music) a=music ;;
+  *) set -- "$@" "$a"; continue ;;
   esac
+  set -- "$@" --client-setting "$mod:$a=0"
 done
-exec "$btm" --game "$game" ${snowman:+--mod-set "$snowman"} --client-mod "$mod" "$@"
+exec "$btm" --game "$game" "$kind" "$mod" "$@"

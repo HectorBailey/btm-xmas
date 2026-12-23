@@ -1,0 +1,283 @@
+{
+ "format": 1,
+ "name": "Christmas",
+ "version": "1.0",
+ "parts": [
+  {
+   "kind": "lua",
+   "digest": "e150f99bcea46a4060bd541dcd370f2891162063061d391fef3a833b3f79e21d",
+   "name": "snow.lua",
+   "synced": false,
+   "when": "falling_snow"
+  },
+  {
+   "kind": "data",
+   "digest": "ffe4dc7efe19dbf58250122227383a6d96fec547de490c6d4973906e3000c38d",
+   "path": "anims/xmassnow.gaf",
+   "synced": false
+  },
+  {
+   "kind": "lua",
+   "digest": "3a5146e77487748d9023c2d4cd419b1ea6e86ef3e73ec5897f09e9711dcccd11",
+   "name": "settle.lua",
+   "synced": false,
+   "when": "snow_on_the_ground"
+  },
+  {
+   "kind": "lua",
+   "digest": "1af57cf4d8368bcbcb6fa77f27e7201ee81fe57a1b2361bac85f96b2613e643f",
+   "name": "tracks.lua",
+   "synced": false,
+   "when": "tracks_in_the_snow"
+  },
+  {
+   "kind": "lua",
+   "digest": "8812fde885f8513e4167c0eac4cb4e8c3ac9b4f48efab18282810a6f8deab4df",
+   "name": "nano.lua",
+   "synced": false,
+   "when": "red_and_green_nano_spray"
+  },
+  {
+   "kind": "lua",
+   "digest": "28bbae7a2bea9317da8614b576140968d0c0938a888fb6abcc1393b8cf88521a",
+   "name": "selection.lua",
+   "synced": false,
+   "when": "stars_and_trees_on_selected"
+  },
+  {
+   "kind": "data",
+   "digest": "7721af6680f453dedcda168683e39157b9b9d1aeb6480421f642a48de326dd52",
+   "path": "textures/xmasgift.gaf",
+   "synced": false
+  },
+  {
+   "kind": "data",
+   "digest": "fda62a9ac5c0da81aaf6047ed4d9500bf043acbdb33cea813006917b3f079aa8",
+   "path": "objects3d/amdrocket.3do",
+   "synced": false,
+   "when": "presents_for_bombs"
+  },
+  {
+   "kind": "data",
+   "digest": "a67c5c0819fbf919c8fb3ca10072abb7fe6b4e538856b1642b74d54153b0e660",
+   "path": "objects3d/armmhmsl.3do",
+   "synced": false,
+   "when": "presents_for_bombs"
+  },
+  {
+   "kind": "data",
+   "digest": "c41ff3743b95ab5a390cc35cb4858730568de0527bcfc598a720dd066e115459",
+   "path": "objects3d/ballmiss.3do",
+   "synced": false,
+   "when": "presents_for_bombs"
+  },
+  {
+   "kind": "data",
+   "digest": "d150e2a48b7334391ab384acecbfce658bacf5fdd3a33d45e6ffb6b86cb8c828",
+   "path": "objects3d/bomb.3do",
+   "synced": false,
+   "when": "presents_for_bombs"
+  },
+  {
+   "kind": "data",
+   "digest": "2bb9690a46f9de12a1fa2e8e452396e14c9306cf2e3a19862a2d9827635d5bb1",
+   "path": "objects3d/corkbmissl1.3do",
+   "synced": false,
+   "when": "presents_for_bombs"
+  },
+  {
+   "kind": "data",
+   "digest": "65822221cc58f68933e99bf042ae764e0203a3fe7baf276c68385f1d1f553ebc",
+   "path": "objects3d/cormhmsl.3do",
+   "synced": false,
+   "when": "presents_for_bombs"
+  },
+  {
+   "kind": "data",
+   "digest": "fda62a9ac5c0da81aaf6047ed4d9500bf043acbdb33cea813006917b3f079aa8",
+   "path": "objects3d/corshiprckt1.3do",
+   "synced": false,
+   "when": "presents_for_bombs"
+  },
+  {
+   "kind": "data",
+   "digest": "a67c5c0819fbf919c8fb3ca10072abb7fe6b4e538856b1642b74d54153b0e660",
+   "path": "objects3d/corvrocket.3do",
+   "synced": false,
+   "when": "presents_for_bombs"
+  },
+  {
+   "kind": "data",
+   "digest": "c41ff3743b95ab5a390cc35cb4858730568de0527bcfc598a720dd066e115459",
+   "path": "objects3d/crblmssl.3do",
+   "synced": false,
+   "when": "presents_for_bombs"
+  },
+  {
+   "kind": "data",
+   "digest": "c912111db2b53c78df34a391289f4bb4e2616e45593a7a7697fab66874ca0692",
+   "path": "objects3d/empmisl.3do",
+   "synced": false,
+   "when": "presents_for_bombs"
+  },
+  {
+   "kind": "data",
+   "digest": "2bb9690a46f9de12a1fa2e8e452396e14c9306cf2e3a19862a2d9827635d5bb1",
+   "path": "objects3d/fmdmisl.3do",
+   "synced": false,
+   "when": "presents_for_bombs"
+  },
+  {
+   "kind": "data",
+   "digest": "6ce1e7e7c12e5a57c6ef5e571aeee5bc53fe1fcb57e298d71781a664b1feee5b",
+   "path": "objects3d/missile.3do",
+   "synced": false,
+   "when": "presents_for_bombs"
+  },
+  {
+   "kind": "data",
+   "digest": "fda62a9ac5c0da81aaf6047ed4d9500bf043acbdb33cea813006917b3f079aa8",
+   "path": "objects3d/rocket.3do",
+   "synced": false,
+   "when": "presents_for_bombs"
+  },
+  {
+   "kind": "data",
+   "digest": "1ea4e3877d7403a4220f253a78591a4e89ee1f3d785d117d3e08d634e4470e0b",
+   "path": "objects3d/tronmisl.3do",
+   "synced": false,
+   "when": "presents_for_bombs"
+  },
+  {
+   "kind": "data",
+   "digest": "092e33f8c95d870b4ddffea8d457ebf77fad6ebc72a111c5e1d5d3879fe41def",
+   "path": "sounds/disigun1.wav",
+   "synced": false,
+   "when": "ho_ho_ho"
+  },
+  {
+   "kind": "data",
+   "digest": "24d5db4ca2d256752cd049a330cb406196c05f4cfe8036beb309e0e4533d21de",
+   "path": "sounds/xplomas2.wav",
+   "synced": false,
+   "when": "ho_ho_ho"
+  },
+  {
+   "kind": "data",
+   "digest": "d51b607c6178f602edf82889db23f6fd99f845e03aac74fe2d7904d64847ec36",
+   "path": "weapons/snowman_weapon.tdf"
+  },
+  {
+   "kind": "data",
+   "digest": "ca26d840f790c0684f5cf5e5d022f50a233be78f6b3fb6559a111403c9d1697e",
+   "path": "features/corpses/snowman_corpses.tdf"
+  },
+  {
+   "kind": "data",
+   "digest": "07f101101a7960f618e9c753535b67c943a791c1599097a1151abeec9a570366",
+   "path": "objects3d/snowman_dead.3do"
+  },
+  {
+   "kind": "data",
+   "digest": "5d431c1458af3d607b40a06a59f0d512b7fa9739a9a91aad36865be002292ee5",
+   "path": "units/armsnow.fbi"
+  },
+  {
+   "kind": "data",
+   "digest": "543f3ea0bd6d8266aabc3dd10f2795394236b296809741ef5bd08fb3997f57ad",
+   "path": "scripts/armsnow.cob"
+  },
+  {
+   "kind": "data",
+   "digest": "def905916984721a3c0564d7df9cbb6bd6a4352414b5a6b292b15e867d678312",
+   "path": "objects3d/armsnow.3do"
+  },
+  {
+   "kind": "data",
+   "digest": "9e68aab5f06d8c714360d5fa75e88b3f8e6d361841311a3d7da487633817fd40",
+   "path": "unitpics/armsnow.pcx"
+  },
+  {
+   "kind": "data",
+   "digest": "6c9c96cf884ee583e196691e2c424fbd06f83a8836e378512c445e9548bcbbad",
+   "path": "anims/armsnow_gadget.gaf"
+  },
+  {
+   "kind": "data",
+   "digest": "451a6cb015affb01ccd952408c9192bfffd307cdc7a9c30d54d534aa2d8ff52c",
+   "path": "units/corsnow.fbi"
+  },
+  {
+   "kind": "data",
+   "digest": "543f3ea0bd6d8266aabc3dd10f2795394236b296809741ef5bd08fb3997f57ad",
+   "path": "scripts/corsnow.cob"
+  },
+  {
+   "kind": "data",
+   "digest": "f4c968b3a726ee6b961337c9552b61dce5799a0cd25579de3b5ec13852275bbc",
+   "path": "objects3d/corsnow.3do"
+  },
+  {
+   "kind": "data",
+   "digest": "2ceba2d47aba79f6be18c604bfad6251ebf24ce59389c1e2444e062e809a3a7d",
+   "path": "unitpics/corsnow.pcx"
+  },
+  {
+   "kind": "data",
+   "digest": "7b4f3a092068033dcf2d19b50746fbf6eba46c1a9197594a7e5cb84acee90ff1",
+   "path": "anims/corsnow_gadget.gaf"
+  },
+  {
+   "kind": "data",
+   "digest": "47776081d64af6ceae68c5b949dd34c5cde931a11217e3b185bd39c123c0b221",
+   "path": "download/snowman.tdf"
+  }
+ ],
+ "settings": [
+  {
+   "name": "falling_snow",
+   "type": "bool",
+   "default": true,
+   "scope": "client"
+  },
+  {
+   "name": "snow_on_the_ground",
+   "type": "bool",
+   "default": true,
+   "scope": "client"
+  },
+  {
+   "name": "tracks_in_the_snow",
+   "type": "bool",
+   "default": true,
+   "scope": "client"
+  },
+  {
+   "name": "red_and_green_nano_spray",
+   "type": "bool",
+   "default": true,
+   "scope": "client"
+  },
+  {
+   "name": "stars_and_trees_on_selected",
+   "type": "bool",
+   "default": true,
+   "scope": "client"
+  },
+  {
+   "name": "presents_for_bombs",
+   "type": "bool",
+   "default": true,
+   "scope": "client"
+  },
+  {
+   "name": "ho_ho_ho",
+   "type": "bool",
+   "default": true,
+   "scope": "client"
+  }
+ ],
+ "requires": {
+  "client_lua": 1
+ }
+}

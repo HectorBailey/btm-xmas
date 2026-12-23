@@ -1,4 +1,4 @@
--- Falling snow over the battle view, and red and green nano particles. It draws for one player only and never touches the
+-- Falling snow over the battle view. It draws for one player only and never touches the
 -- match. The flakes live on the map and not on the screen, so they drift past as the camera moves; the near ones pass
 -- faster than the far ones.
 
@@ -11,9 +11,7 @@ local clock = 0
 local wind = 0
 local last = Client.startTick
 -- places in the game's palette
-local WHITE, PALE, GREY, RED, GREEN = 255, 224, 114, 249, 250
-
-Draw.nano({ RED, GREEN, WHITE, GREEN, RED })
+local WHITE, PALE, GREY = 255, 224, 114
 
 local function flake(w, h)
   -- depth from 0 (far, small and slow) to 1 (near)

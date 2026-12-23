@@ -1,4 +1,4 @@
-"""Snow over the battle view, and red and green nano particles: the script xmas/snow.lua."""
+"""Falling snow over the battle view: the script xmas/snow.lua."""
 
 from __future__ import annotations
 

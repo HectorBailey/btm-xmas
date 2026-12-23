@@ -14,26 +14,36 @@ A Christmas mod for Total Annihilation, played with [btm](https://github.com/ozg
 
 [The trailer](preview/christmas-mod-trailer-small.mp4) shows most of it.
 
-## Two mods
+## Playing it
 
-| | What it is | Who needs it |
+Everyone in the match needs the same mod, as it adds a unit. There are two versions:
+
+| | What it has | How to get it |
 | --- | --- | --- |
-| Christmas (`build.py`) | What you see and hear | Only you: load it with `--client-mod` |
-| Snowman (`snowman.py`) | The new unit | Everyone in the match: load it with `--mod-set` |
+| Shareable, in [`christmas/`](christmas) | Snow, tracks, nano spray, stars and trees, presents, "Ho Ho Ho" and the Snowman | [btm-lobby](https://github.com/ozgb/btm-lobby), or by hand as btm's [user guide](https://github.com/ozgb/btm/blob/v0.2.0/USER_GUIDE.md#loading-a-mod) says, with `--mod-set` |
+| Whole | All of the above | Built from your own copy of the game, below |
 
-## Playing
+To build the whole mod you need [uv](https://docs.astral.sh/uv/) and Total Annihilation:
 
-You need your own copy of Total Annihilation and [uv](https://docs.astral.sh/uv/). The mod is made from your game's files.
+    uv run build.py --game path/to/totala
 
-    BTM=path/to/btm GAME=path/to/totala ./play.sh --size native --fullscreen
+It puts the mod in btm's mod store and prints the digest to give to `--mod-set`. `play.sh` does that and starts a btm that was
+built from source.
 
-`BTM` is btm's source folder, with `playtest` built with `--release --features jit,mods`. `play.sh` builds both mods and
-starts the game. To play with a released btm, run `build.py` and `snowman.py`, and give it the digests that they print. Each feature has a switch: `--no-music`, `--no-snow`, `--no-tracks`,
-`--no-snowman` and so on, for each name in `FEATURES` in `build.py`.
+## Switching features off
+
+**F10** in a match opens btm's mod menu. The snow, the tracks, the nano spray and the stars and trees change at once. The others
+swap files of the game, so they are set before it starts, for example:
+
+    btm-playtest --mod-set DIGEST --client-setting DIGEST:ho_ho_ho=0
+
+`play.sh` has short names for them, such as `--no-music`. The switches are each player's own. The Snowman has none, as he is
+part of the match: `build.py --skip snowman` makes a mod without him, for `--client-mod`, which others needn't have.
 
 ## Credits
 
-- The game, and the art, sounds and music that the mod is made from: Total Annihilation, by Cavedog Entertainment.
+- The game, and the art, sounds and music that the whole mod is made from: Total Annihilation, by Cavedog Entertainment. The
+  Snowman's definition and his bullets start from the game's own, and his build picture shows its textures.
 - "Ho Ho Ho": https://www.youtube.com/watch?v=8lFjrAj-vrk
 - Sleigh bells: https://www.youtube.com/watch?v=VuaUHJFbtkI
 - The trailer's lettering: [Anton](https://github.com/googlefonts/AntonFont), SIL Open Font License.
