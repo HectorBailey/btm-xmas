@@ -3,8 +3,8 @@
     uv run snowman.py --game ~/.rwe/Data
 
 It prints the mod's digest, which btm-playtest takes as --mod-set. A new unit changes the match, so unlike the Christmas mod
-every player must have this one. He is made here from the player's own game files: the light laser tower's script moves him, so
-his pieces have that tower's names, and his gun fires the Peewee's bullets.
+every player must have this one. He is made here from the player's own game files: the light laser tower's definition with his own
+numbers, the Peewee's bullets, and a model and a script of his own, in which he fires from one arm and the other and rocks with it.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ import numpy as np
 from build import default_store, digest, put
 from xmas.context import Context, Part, data
 from xmas.features.presents import gaf
-from xmas.model import Point, Shape, box, full_box, outward
+from xmas.model import Point, Shape, box, full_box, normal, outward
 
 NAME, VERSION = "Snowman", "0.1"
 SIDES = {"arm": ("ARM", "ARMSNOW"), "core": ("CORE", "CORSNOW")}
@@ -91,94 +91,116 @@ def tube(a: Point, b: Point, ra: float, rb: float, paint: int | str, sides: int 
 Piece = tuple[str, Point, Shape, list]
 
 
-STEEL = ("metal3a", "metal3b", "metal3c", "metal3d")
+# From dark to light. The pieces that move are drawn without shading, so they have their own.
+WHITES = (86, 84, 83, 82, 81, 80)
+LIGHT = (-0.45, 0.75, -0.48)
 
 
-def collar(y: float, low: float, high: float, tall: float, paint: int | str, sides: int = 12) -> Shape:
+def shaded(shape: Shape) -> Shape:
+    """White faces in the tone their direction gives them."""
+    for i, (face, paint) in enumerate(shape.faces):
+        if paint == WHITE:
+            lit = sum(a * b for a, b in zip(normal([shape.points[k] for k in face]), LIGHT))
+            shape.faces[i] = (face, WHITES[max(0, min(len(WHITES) - 1, round((lit + 0.75) / 1.45 * (len(WHITES) - 1))))])
+    return shape
+
+
+def drum(y: float, low: float, high: float, tall: float, paint: int | str, sides: int = 8) -> Shape:
     return tube((0, y - tall / 2, 0), (0, y + tall / 2, 0), low, high, paint, sides=sides)
 
 
+# What a script moves: each piece's name, the one it hangs from, and where. He faces -z and his right is +x in the file, as the
+# Peewee's is -x: the script only needs the two apart.
 def standing(c: dict[str, int]) -> list:
-    """The pieces of the light laser tower: what stands, what turns, what tips up and down, what kicks back, and the flash."""
     base = Shape([(16.0, 0.0, 16.0), (-16.0, 0.0, 16.0), (-16.0, 0.0, -16.0), (16.0, 0.0, -16.0)])
     base.faces.append(((0, 1, 2, 3), "selection"))
-    # a steel foot with bolts, half buried in snow
-    base.add(ball((0, 0.6, 0), 15.8, WHITE, rings=4, sides=12, flat=0.16))
-    base.add(tube((0, 0.5, 0), (0, 4.2, 0), 13.6, 12.2, STEEL[1], sides=12))
-    for k in range(8):
-        a = math.pi * (k + 0.5) / 4
-        base.add(full_box((12.9 * math.sin(a), 3.0, 12.9 * math.cos(a)), (0.9, 0.9, 0.9), c["light"]))
-    base.add(ball((0, 12.0, 0), 12.6, WHITE, rings=6, sides=12, flat=0.86))
-    # the seam round his belly, and a hatch with a warning light
-    base.add(collar(12.0, 13.0, 13.0, 1.9, STEEL[2]))
-    base.add(full_box((0, 12.0, -13.0), (3.4, 3.6, 0.8), STEEL[0]))
-    base.add(full_box((0, 12.0, -13.9), (1.4, 1.4, 0.5), c["glow"]))
+    base.add(ball((0, 0.5, 0), 15.6, WHITE, rings=4, sides=12, flat=0.12))
+    # four stabilisers with pads
+    for a in (45, 135, 225, 315):
+        x, z = math.sin(math.radians(a)), math.cos(math.radians(a))
+        base.add(tube((x * 8, 8.5, z * 8), (x * 15.5, 2.2, z * 15.5), 1.5, 1.2, "metal3c", sides=4))
+        base.add(full_box((x * 15.8, 1.4, z * 15.8), (2.6, 1.0, 2.6), c["dark"]))
+    base.add(drum(2.8, 11.6, 10.8, 3.6, "metal3b"))
+    base.add(ball((0, 11.0, 0), 11.6, WHITE, rings=5, sides=8, flat=0.86))
+    # plating: a belt, four ribs, and a hatch with a light
+    base.add(drum(11.0, 12.0, 12.0, 2.4, "metal3c"))
+    for a in (45, 135, 225, 315):
+        x, z = math.sin(math.radians(a)), math.cos(math.radians(a))
+        base.add(tube((x * 11.3, 4.5, z * 11.3), (x * 11.3, 17.0, z * 11.3), 1.0, 1.0, c["dark"], sides=4))
+    base.add(full_box((0, 10.6, -11.4), (3.6, 3.8, 1.0), "metal3a"))
+    base.add(full_box((0, 11.6, -12.5), (2.0, 1.0, 0.4), c["glow"]))
+
     # the ring he turns on
-    base.add(collar(21.6, 8.6, 7.4, 2.4, STEEL[3]))
+    turret = drum(0.4, 7.8, 6.8, 2.6, "metal3d")
 
-    body = ball((0, 6.6, 0), 9.4, WHITE, rings=6, sides=12, flat=0.84)
-    for y in (3.6, 8.4):
-        body.add(full_box((0, y, -8.9), (1.5, 1.2, 0.8), c["coal"]))
-        body.add(full_box((0, y, -9.7), (0.8, 0.6, 0.4), c["glow"]))
+    # his chest, which rocks: armour in front, vents, exhausts, and the scarf in the player's colours
+    torso = ball((0, 6.6, 0), 9.0, WHITE, rings=5, sides=8, flat=0.86)
+    torso.add(full_box((0, 6.8, -6.9), (4.6, 4.0, 2.2), "metal3a"))
+    torso.add(full_box((0, 8.6, -9.3), (1.6, 1.0, 0.5), c["glow"]))
+    for y in (4.2, 5.6):
+        torso.add(full_box((0, y, -9.2), (3.0, 0.4, 0.4), c["coal"]))
+    torso.add(tube((-11.6, 8.6, 0), (11.6, 8.6, 0), 2.0, 2.0, c["dark"], sides=6))
     for side in (-1, 1):
-        # shoulder, upper arm, elbow, forearm and a claw
-        body.add(ball((side * 9.6, 9.0, 0), 2.8, c["dark"], rings=4, sides=8))
-        body.add(tube((side * 10.5, 9.0, 0), (side * 15.4, 5.6, -2.0), 1.3, 1.3, STEEL[2], sides=6))
-        body.add(ball((side * 15.6, 5.4, -2.0), 1.9, c["dark"], rings=4, sides=6))
-        body.add(tube((side * 15.6, 5.6, -2.4), (side * 14.8, 9.6, -8.6), 1.5, 1.1, STEEL[0], sides=6))
-        for tip in (-1.5, 1.5):
-            body.add(tube((side * 14.8, 9.6, -8.6), (side * 14.8 + tip, 11.4, -11.6), 0.7, 0.35, c["light"], sides=4))
-        # an exhaust on his back
-        body.add(tube((side * 3.6, 6.0, 8.2), (side * 3.6, 15.4, 9.6), 1.3, 1.3, STEEL[1], sides=6))
-        body.add(tube((side * 3.6, 15.4, 9.6), (side * 3.6, 16.2, 9.8), 1.0, 1.0, c["coal"], sides=6))
-    # the scarf has the player's colours: the picture that units carry their logo's colours on
-    body.add(tube((0, 13.2, 0), (0, 16.0, 0), 7.2, 6.4, "32xlogos", sides=10))
-    body.add(box((4.4, 9.4, -8.4), (1.7, 4.4, 0.7), "32xlogos"))
+        torso.add(tube((side * 3.4, 5.0, 7.0), (side * 3.4, 16.4, 9.0), 1.5, 1.5, "metal3b", sides=6))
+        torso.add(tube((side * 3.4, 16.4, 9.0), (side * 3.4, 17.2, 9.2), 1.1, 1.1, c["coal"], sides=6))
+    torso.add(tube((0, 13.0, 0), (0, 15.8, 0), 7.0, 6.2, "32xlogos", sides=8))
+    torso.add(box((3.6, 10.6, -9.4), (1.6, 3.2, 0.5), "32xlogos"))
 
-    head = ball((0, 0, 0), 7.2, WHITE, rings=6, sides=12)
-    # a visor across his eyes with a bright slot in it, and a grille for a mouth
-    head.add(full_box((0, 2.4, -5.6), (5.0, 1.9, 1.7), c["coal"]))
+    head = ball((0, 5.6, 0), 6.8, WHITE, rings=5, sides=8)
+    # one visor right across, ear pods, a jaw, and the carrot
+    head.add(full_box((0, 7.4, -4.6), (5.8, 1.9, 2.4), c["coal"]))
+    head.add(full_box((0, 7.4, -7.1), (4.8, 0.9, 0.3), c["glow"]))
     for side in (-1, 1):
-        head.add(full_box((side * 2.4, 2.4, -7.4), (1.5, 0.95, 0.3), c["glow"]))
-        head.add(tube((side * 6.4, 0.6, 0), (side * 8.6, 0.6, 0), 2.6, 2.1, STEEL[3], sides=8))
-        head.add(full_box((side * 8.8, 0.6, 0), (0.4, 0.9, 0.9), c["light"]))
-    head.add(full_box((0, -3.6, -5.9), (3.0, 1.2, 0.8), STEEL[0]))
-    for x in (-1.8, 0.0, 1.8):
-        head.add(full_box((x, -3.6, -6.7), (0.45, 0.9, 0.3), c["coal"]))
-    # a riveted top hat with an aerial
-    head.add(tube((0, 5.3, 0.4), (0, 6.4, 0.4), 8.4, 8.4, c["hat"], sides=10))
-    head.add(tube((0, 6.4, 0.4), (0, 8.4, 0.4), 5.6, 5.5, "32xlogos", sides=10))
-    head.add(tube((0, 8.4, 0.4), (0, 13.6, 0.4), 5.4, 5.8, c["hat"], sides=10))
-    head.add(tube((0, 13.6, 0.4), (0, 14.5, 0.4), 6.2, 6.2, STEEL[2], sides=10))
-    head.add(tube((3.6, 14.2, 2.6), (4.6, 21.0, 3.2), 0.35, 0.25, c["light"], sides=4))
-    head.add(ball((4.6, 21.6, 3.2), 1.0, c["glow"], rings=4, sides=6))
+        head.add(tube((side * 5.6, 6.0, 0), (side * 8.2, 6.0, 0), 2.7, 2.1, "metal3d", sides=6))
+    head.add(full_box((0, 2.0, -4.8), (3.6, 1.5, 2.2), "metal3a"))
+    for x in (-2.2, -0.75, 0.75, 2.2):
+        head.add(full_box((x, 2.0, -7.1), (0.45, 1.0, 0.3), c["coal"]))
+    head.add(tube((0, 4.7, -6.2), (0, 4.4, -11.4), 1.4, 0.35, c["carrot"], sides=6))
+    head.add(tube((0, 10.8, 1.2), (0, 11.7, 1.2), 6.0, 6.0, c["hat"], sides=8))
+    head.add(tube((0, 11.7, 1.2), (0, 13.4, 1.2), 4.1, 4.0, "32xlogos", sides=8))
+    head.add(tube((0, 13.4, 1.2), (0, 17.2, 1.2), 3.9, 4.3, c["hat"], sides=8))
+    head.add(tube((0, 17.2, 1.2), (0, 18.0, 1.2), 4.6, 4.6, "metal3a", sides=8))
 
-    # the carrot is his gun: a steel sleeve, a banded carrot, and a hole at the end
-    nose = tube((0, 0, 2.0), (0, 0, -1.4), 2.3, 2.1, STEEL[1], sides=8)
-    nose.add(tube((0, 0, -1.4), (0, 0, -8.6), 1.75, 1.05, c["carrot"], sides=8))
-    nose.add(tube((0, 0, -4.4), (0, 0, -5.2), 1.7, 1.6, c["dark"], sides=8))
-    nose.add(tube((0, 0, -8.6), (0, 0, -9.6), 1.3, 1.3, c["dark"], sides=8))
-    flash = Shape()
-    for half in ((2.2, 0.4, 0.4), (0.4, 2.2, 0.4), (0.4, 0.4, 3.0)):
-        flash.add(full_box((0, 0, -1.5), half, FLASH))
-    return [("base", (0, 0, 0), base), ("turret", (0, 20.4, 0), body), ("sleeve", (0, 21.0, 0), head), ("barrel", (0, 0.0, -6.8), nose), ("flare", (0, 0, -9.6), flash)]
+    # the radar on his hat, which goes round
+    dish = tube((0, 0, 0), (0, 2.6, 0), 0.8, 0.8, "metal3c", sides=4)
+    dish.add(full_box((0, 3.6, 0), (4.4, 1.2, 0.6), "metal3a"))
+    dish.add(full_box((0, 3.6, -1.0), (3.6, 0.6, 0.4), c["glow"]))
+
+    pieces = [("base", -1, (0, 0, 0), base), ("turret", 0, (0, 19.4, 0), turret), ("torso", 1, (0, 1.2, 0), torso), ("head", 2, (0, 14.6, 0), head), ("dish", 3, (0, 18.0, 1.2), dish)]
+    for name, side in (("r", -1), ("l", 1)):
+        # a shoulder plate, the arm, and a gun as thick as a leg, with its magazine
+        arm = full_box((side * 2.2, 0.9, 0), (2.9, 3.4, 3.4), "metal3a")
+        arm.add(full_box((side * 2.2, 4.6, 0), (3.3, 0.7, 3.8), "32xlogos"))
+        arm.add(tube((side * 2.4, -1.4, 0), (side * 2.4, -4.0, -3.6), 1.8, 1.8, c["dark"], sides=6))
+        arm.add(full_box((side * 2.4, -3.8, -6.6), (2.6, 2.5, 4.6), WHITE))
+        arm.add(full_box((side * 2.4, -3.8, -2.6), (2.9, 2.8, 1.0), "metal3c"))
+        arm.add(tube((side * 4.6, -3.8, -6.2), (side * 7.0, -3.8, -6.2), 2.5, 2.5, "metal3b", sides=6))
+        gun = tube((0, 0, 3.0), (0, 0, -5.4), 1.7, 1.7, "metal3d", sides=6)
+        gun.add(tube((0, 0, -1.6), (0, 0, -2.8), 2.2, 2.2, c["carrot"], sides=6))
+        gun.add(tube((0, 0, -5.4), (0, 0, -6.8), 2.1, 2.1, c["coal"], sides=6))
+        flash = Shape()
+        for half in ((2.6, 0.5, 0.4), (0.5, 2.6, 0.4), (0.5, 0.5, 3.4)):
+            flash.add(full_box((0, 0, -1.8), half, FLASH))
+        at = len(pieces)
+        pieces += [(name + "arm", 2, (side * 11.0, 8.6, -0.5), arm), (name + "gun", at, (side * 2.4, -3.8, -11.4), gun), (name + "fire", at + 1, (0, 0, -6.8), flash)]
+    return [(name, parent, offset, shape if name == "base" else shaded(shape)) for name, parent, offset, shape in pieces]
 
 
 def melted(c: dict[str, int]) -> list:
     """What is left of him: slush, his foot and his hat, his nose and an arm."""
     heap = ball((0, 0.8, 0), 15.0, WHITE, rings=4, sides=12, flat=0.18)
-    heap.add(tube((0, 0.5, 0), (0, 3.6, 0), 12.6, 11.6, STEEL[1], sides=12))
-    heap.add(ball((-3, 3.4, 2), 8.0, WHITE, rings=4, sides=10, flat=0.6))
-    heap.add(tube((5, 5.4, -4), (5.3, 6.4, -4.2), 7.0, 7.0, c["hat"], sides=10))
-    heap.add(tube((5.3, 6.4, -4.2), (6.6, 11.6, -5.2), 4.8, 5.0, c["hat"], sides=10))
-    heap.add(tube((-6, 5.0, -7), (-12.5, 4.2, -10.5), 1.8, 0.9, c["carrot"], sides=6))
-    heap.add(tube((-6, 5.6, 8), (5, 6.4, 11), 1.3, 1.3, STEEL[2], sides=6))
-    heap.add(tube((5, 6.4, 11), (9, 9.4, 8), 1.4, 1.0, STEEL[0], sides=6))
-    return [("base", (0, 0, 0), heap)]
+    heap.add(tube((0, 0.5, 0), (0, 3.6, 0), 11.6, 10.8, "metal3b", sides=8))
+    heap.add(ball((-3, 3.4, 2), 8.0, WHITE, rings=4, sides=8, flat=0.6))
+    heap.add(tube((5, 5.4, -4), (5.3, 6.4, -4.2), 7.0, 7.0, c["hat"], sides=8))
+    heap.add(tube((5.3, 6.4, -4.2), (6.6, 11.0, -5.2), 4.8, 5.0, c["hat"], sides=8))
+    heap.add(tube((-6, 5.0, -7), (-11.5, 4.2, -10.0), 1.4, 0.4, c["carrot"], sides=6))
+    heap.add(full_box((-1, 6.8, 9), (4.6, 2.2, 2.4), "metal3a"))
+    heap.add(tube((3, 7.0, 9), (11, 6.0, 10), 1.6, 1.6, "metal3d", sides=6))
+    return [("base", -1, (0, 0, 0), heap)]
 
 
 def write(pieces: list) -> bytes:
-    """A 3DO file whose pieces each hang from the one before (files/src/three_do.rs of btm)."""
+    """A 3DO file (files/src/three_do.rs of btm) of pieces given as name, parent's index or -1, offset and shape."""
     out = bytearray(52 * len(pieces))
 
     def append(blob: bytes) -> int:
@@ -194,7 +216,8 @@ def write(pieces: list) -> bytes:
             texts[t] = append(t.encode() + b"\0")
         return texts[t]
 
-    for i, (name, offset, shape) in enumerate(pieces):
+    parents = [p[1] for p in pieces]
+    for i, (name, parent, offset, shape) in enumerate(pieces):
         prims, selection = bytearray(), -1
         for k, (face, paint) in enumerate(shape.faces):
             corners = append(struct.pack(f"<{len(face)}H", *face))
@@ -207,8 +230,159 @@ def write(pieces: list) -> bytes:
                 prims += struct.pack("<8i", paint, len(face), 0, corners, 0, 0, 0, 1)
         points = append(b"".join(struct.pack("<3i", *(round(v * 65536) for v in p)) for p in shape.points))
         faces = append(bytes(prims))
-        child = 52 * (i + 1) if i + 1 < len(pieces) else 0
-        struct.pack_into("<13i", out, 52 * i, 1, len(shape.points), len(shape.faces), selection, *(round(v * 65536) for v in offset), text(name), 0, points, faces, 0, child)
+        child = next((52 * k for k in range(i + 1, len(pieces)) if parents[k] == i), 0)
+        sibling = next((52 * k for k in range(i + 1, len(pieces)) if parents[k] == parent and parent >= 0), 0)
+        struct.pack_into("<13i", out, 52 * i, 1, len(shape.points), len(shape.faces), selection, *(round(v * 65536) for v in offset), text(name), 0, points, faces, sibling, child)
+    return bytes(out)
+
+
+# ---- how he moves: a script for the game's script machine (btm's specs/scripts.md, 4), put together here
+
+X, Y, Z = 0, 1, 2
+DEGREE = 65536 / 360
+
+
+class Code:
+    """The words of one script; a jump's target is a label, set when it is known."""
+
+    ONE = {"wait": 0x10013000, "local": 0x10022000, "return": 0x10065000, "signal": 0x10067000, "mask": 0x10068000, "get": 0x10042000, "random": 0x10041000,
+           "add": 0x10031000, "sub": 0x10032000, "less": 0x10051000, "equal": 0x10055000, "not": 0x1005A000, "drop": 0x10024000}
+    PIECE = {"show": 0x10005000, "hide": 0x10006000, "uncache": 0x10008000, "dontshade": 0x1000E000, "explode": 0x10071000, "smoke": 0x1000F000}
+    AXIS = {"move": 0x10001000, "turn": 0x10002000, "spin": 0x10003000, "move_now": 0x1000B000, "turn_now": 0x1000C000, "wait_turn": 0x10011000, "wait_move": 0x10012000}
+
+    def __init__(self, pieces: list[str], scripts: list[str]):
+        self.pieces, self.scripts = pieces, scripts
+        self.words: list[int | str] = []
+        self.labels: dict[str, int] = {}
+
+    def push(self, *values: int | float) -> Code:
+        for v in values:
+            self.words += [0x10021001, round(v) & 0xFFFFFFFF]
+        return self
+
+    def arg(self, n: int) -> Code:
+        self.words += [0x10021002, n]
+        return self
+
+    def static(self, n: int) -> Code:
+        self.words += [0x10021004, n]
+        return self
+
+    def set_arg(self, n: int) -> Code:
+        self.words += [0x10023002, n]
+        return self
+
+    def set_static(self, n: int, value: int) -> Code:
+        self.push(value).words += [0x10023004, n]
+        return self
+
+    def do(self, *names: str) -> Code:
+        self.words += [self.ONE[n] for n in names]
+        return self
+
+    def piece(self, name: str, piece: str) -> Code:
+        self.words += [self.PIECE[name], self.pieces.index(piece)]
+        return self
+
+    def axis(self, name: str, piece: str, axis: int) -> Code:
+        self.words += [self.AXIS[name], self.pieces.index(piece), axis]
+        return self
+
+    def turn(self, piece: str, axis: int, to: float, speed: float) -> Code:
+        """Degrees, and degrees a second."""
+        return self.push(speed * DEGREE, to * DEGREE).axis("turn", piece, axis)
+
+    def move(self, piece: str, axis: int, to: float, speed: float) -> Code:
+        return self.push(speed * 65536, to * 65536).axis("move", piece, axis)
+
+    def start(self, script: str) -> Code:
+        self.words += [0x10061000, self.scripts.index(script), 0]
+        return self
+
+    def label(self, name: str) -> Code:
+        self.labels[name] = len(self.words)
+        return self
+
+    def jump(self, to: str, unless: bool = False) -> Code:
+        self.words += [0x10066000 if unless else 0x10064000, "@" + to]
+        return self
+
+    def sleep(self, ms: int) -> Code:
+        return self.push(ms).do("wait")
+
+    def end(self, value: int = 0) -> Code:
+        return self.push(value).do("return")
+
+    def placed(self, at: int) -> list[int]:
+        return [at + self.labels[w[1:]] if isinstance(w, str) else w for w in self.words]
+
+
+SCRIPTS = ["SmokeUnit", "Idle", "Create", "Settle", "AimPrimary", "FirePrimary", "AimFromPrimary", "QueryPrimary", "SweetSpot", "Killed"]
+# what the script keeps: the arm that fires next (0 right, 1 left), and whether he has something to shoot at
+ARM, BUSY = 0, 1
+
+
+def script(pieces: list[str]) -> bytes:
+    def new() -> Code:
+        return Code(pieces, SCRIPTS)
+
+    code: dict[str, Code] = {}
+    # smoke when he is badly hurt, more of it the worse it is
+    code["SmokeUnit"] = (new().do("local").label("built").push(17).do("get").jump("loop", unless=True).sleep(400).jump("built")
+        .label("loop").push(4).do("get").set_arg(0).arg(0).push(66).do("less").jump("rest", unless=True).push(258).piece("smoke", "torso")
+        .label("rest").push(600, 1400).do("random", "wait").jump("loop"))
+    # with nothing to do he looks about, one way and another
+    code["Idle"] = (new().label("built").push(17).do("get").jump("go", unless=True).sleep(400).jump("built")
+        .label("go").push(70 * DEGREE, 0).axis("spin", "dish", Y)
+        .label("loop").static(BUSY).jump("look", unless=True).sleep(500).jump("loop")
+        .label("look").push(75 * DEGREE, -55 * DEGREE, 55 * DEGREE).do("random").axis("turn", "head", Y).axis("wait_turn", "head", Y)
+        .push(500, 1700).do("random", "wait").jump("loop"))
+    c = new().piece("hide", "rfire").piece("hide", "lfire")
+    for p in pieces[1:]:
+        c.piece("uncache", p).piece("dontshade", p)
+    code["Create"] = c.set_static(ARM, 0).set_static(BUSY, 0).start("SmokeUnit").start("Idle").end()
+    # some seconds after the last aim he goes back to rest
+    code["Settle"] = (new().push(4).do("signal").push(4).do("mask").sleep(3000).turn("rarm", X, 0, 60).turn("larm", X, 0, 60).turn("torso", X, 0, 30).turn("torso", Y, 0, 30)
+        .set_static(BUSY, 0).end())
+    code["AimPrimary"] = (new().do("local", "local").push(2).do("signal").push(2).do("mask").set_static(BUSY, 1)
+        .push(300 * DEGREE).arg(0).axis("turn", "turret", Y).turn("head", Y, 0, 240)
+        .push(200 * DEGREE, 0).arg(1).do("sub").axis("turn", "rarm", X).push(200 * DEGREE, 0).arg(1).do("sub").axis("turn", "larm", X)
+        .axis("wait_turn", "turret", Y).axis("wait_turn", "rarm", X).axis("wait_turn", "larm", X).start("Settle").end(1))
+    # one arm fires a burst, then the other. The gun kicks back, and he rocks: back and away from that arm, then forward again.
+    c = new().static(ARM).jump("right", unless=True)
+    for side, away, following, name in (("l", 1, 0, "left"), ("r", -1, 1, "right")):
+        c.label(name).set_static(ARM, following)
+        c.piece("show", side + "fire")
+        c.push(-3.4 * 65536).axis("move_now", side + "gun", Z).turn("torso", X, -13, 220).turn("torso", Y, 14 * away, 230).turn("head", X, 6, 100)
+        c.sleep(110).piece("hide", side + "fire").move(side + "gun", Z, 0, 16)
+        c.sleep(60).turn("torso", X, 8, 150).turn("torso", Y, 0, 90).turn("head", X, 0, 60)
+        c.sleep(150).turn("torso", X, 0, 70).end()
+    code["FirePrimary"] = c
+    code["AimFromPrimary"] = new().do("local").push(pieces.index("torso")).set_arg(0).end()
+    code["QueryPrimary"] = (new().do("local").static(ARM).jump("right", unless=True).push(pieces.index("lfire")).set_arg(0).end()
+        .label("right").push(pieces.index("rfire")).set_arg(0).end())
+    code["SweetSpot"] = new().do("local").push(0).set_arg(0).end()
+    # his pieces fly off, on fire when he went with a bang, and what is left is the heap
+    c = new().do("local", "local").piece("hide", "rfire").piece("hide", "lfire").push(1).set_arg(1).arg(0).push(50).do("less").jump("bang", unless=True)
+    for p, flags in (("head", 4), ("rarm", 4), ("larm", 4), ("torso", 1), ("base", 32 | 256)):
+        c.push(flags).piece("explode", p)
+    c.end().label("bang")
+    for p, flags in (("dish", 4), ("head", 4 | 2 | 8 | 16), ("rarm", 4 | 2 | 8 | 16), ("larm", 4 | 2 | 8), ("torso", 1 | 4096), ("base", 32 | 512)):
+        c.push(flags).piece("explode", p)
+    code["Killed"] = c.end()
+
+    words, starts = [], []
+    for name in SCRIPTS:
+        starts.append(len(words))
+        words += code[name].placed(len(words))
+    out = bytearray(44) + struct.pack(f"<{len(words)}I", *words)
+    tables = len(out)
+    out += struct.pack(f"<{len(starts)}I", *starts) + bytes(4 * (len(SCRIPTS) + len(pieces)))
+    names = len(out)
+    for i, name in enumerate((*SCRIPTS, *pieces)):
+        struct.pack_into("<I", out, tables + 4 * (len(starts) + i), len(out))
+        out += name.encode() + b"\0"
+    struct.pack_into("<11I", out, 0, 4, len(SCRIPTS), len(pieces), len(words), 2, 0, tables, tables + 4 * len(starts), tables + 4 * (len(starts) + len(SCRIPTS)), 44, names)
     return bytes(out)
 
 
@@ -228,11 +402,12 @@ def portrait(pieces: list, palette: np.ndarray, size: int = 64, band: tuple[int,
     depth = np.full((big, big), -1e9)
     turn, tip = math.radians(28), math.radians(14)
     light = np.array((-0.5, 0.65, 0.57))
-    origin = np.zeros(3)
+    origins: list[np.ndarray] = []
     scale = big / 72
-    for name, offset, shape in pieces:
-        origin = origin + np.array(offset)
-        if name == "flare":
+    for name, parent, offset, shape in pieces:
+        origin = np.array(offset, float) + (origins[parent] if parent >= 0 else 0)
+        origins.append(origin)
+        if name.endswith("fire"):
             continue
         p = np.array(shape.points) + origin
         # towards the viewer is -z
@@ -335,7 +510,7 @@ def build(ctx: Context) -> list[Part]:
         data("features/corpses/snowman_corpses.tdf", corpse.encode()),
         data("objects3d/snowman_dead.3do", write(melted(c))),
     ]
-    script = ctx.read("scripts/armllt.cob")
+    moves = script([name for name, *_ in him])
     # Its copyright line stays as it is: the game takes no unit file without that very text.
     tower = ctx.read("units/armllt.fbi").decode("latin-1")
     menu, entry = [], 0
@@ -351,7 +526,7 @@ def build(ctx: Context) -> list[Part]:
         })
         parts += [
             data(f"units/{low}.fbi", fbi.encode("latin-1")),
-            data(f"scripts/{low}.cob", script),
+            data(f"scripts/{low}.cob", moves),
             data(f"objects3d/{low}.3do", write(him)),
             data(f"unitpics/{low}.pcx", pcx(large[side], palette)),
             data(f"anims/{low}_gadget.gaf", gaf([(low, [(64, 64, button[side].tobytes())] * 3)])),
