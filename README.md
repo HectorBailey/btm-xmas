@@ -30,6 +30,16 @@ To build the whole mod you need [uv](https://docs.astral.sh/uv/) and Total Annih
 It puts the mod in btm's mod store and prints the digest to give to `--mod-set`. `play.sh` does that and starts a btm that was
 built from source.
 
+## The whole mod in a lobby room
+
+A room's mod is the shareable one, which everyone downloads. The rest is only looks and sounds, so each player can add it for
+themselves, whatever the others have:
+
+    LOBBY=path/to/btm-lobby GAME=path/to/totala ./lobby.sh
+
+It builds the hats, lights, snowballs, jingles and music from your game, and starts btm-lobby so that its matches load them. To do
+it by hand, give btm the digest that `build.py --extras` prints, as a `--client-mod`.
+
 ## Switching features off
 
 **F10** in a match opens btm's mod menu. The snow, the tracks, the nano spray and the stars and trees change at once. The others
