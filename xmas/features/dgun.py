@@ -122,19 +122,18 @@ def even(ho: np.ndarray) -> np.ndarray:
     return ho * np.convolve(np.pad(gain, m, "edge"), np.ones(m) / m, "same")[m:-m]
 
 
-def mix(zap: np.ndarray, rate: int, alone: bool) -> np.ndarray:
-    """The voice, a little louder than the zap was alone, over a start of the zap that is gone by the second syllable, or alone."""
+def mix(zap: np.ndarray, rate: int) -> np.ndarray:
+    """The voice, a little louder than the zap was alone, over a start of the zap that is gone by the second syllable."""
     zap = audio.resample(zap, rate, RATE)
     out = np.zeros(max(int(LENGTH * RATE), len(zap)))
     was = audio.peak_loudness(zap, RATE)
     ho = even(recording())
     audio.add(out, ho, 0, 10 ** ((was + 2.5 - audio.peak_loudness(ho, RATE)) / 20))
-    if not alone:
-        fade = np.clip(1 - np.arange(len(zap)) / (0.4 * RATE), 0, 1)
-        audio.add(out, zap * fade, 0, 10 ** (-14 / 20))
+    fade = np.clip(1 - np.arange(len(zap)) / (0.4 * RATE), 0, 1)
+    audio.add(out, zap * fade, 0, 10 ** (-14 / 20))
     return audio.limit(out, RATE, 0.95)
 
 
 def build(ctx: Context) -> list[Part]:
     rate, zap = audio.read_wav(ctx.read(SOUND))
-    return [data(SOUND, audio.write_wav(mix(zap, rate, bool(ctx.options.get("shareable"))))), data(HIT, audio.write_wav(np.zeros(0)))]
+    return [data(SOUND, audio.write_wav(mix(zap, rate))), data(HIT, audio.write_wav(np.zeros(0)))]

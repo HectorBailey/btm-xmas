@@ -16,29 +16,18 @@ A Christmas mod for Total Annihilation, played with [btm](https://github.com/ozg
 
 ## Playing it
 
-Everyone in the match needs the same mod, as it adds a unit. There are two versions:
+You need your own copy of Total Annihilation. Everyone in the match needs the same version of the mod, as it adds a unit.
 
-| | What it has | How to get it |
-| --- | --- | --- |
-| Shareable, in [`christmas/`](christmas) | Snow, tracks, nano spray, stars and trees, presents, "Ho Ho Ho" and the Snowman | [btm-lobby](https://github.com/ozgb/btm-lobby), or by hand as btm's [user guide](https://github.com/ozgb/btm/blob/v0.2.0/USER_GUIDE.md#loading-a-mod) says, with `--mod-set` |
-| Whole | All of the above | Built from your own copy of the game, below |
+- With [btm-lobby](https://github.com/ozgb/btm-lobby): find "Christmas" under Mods and add it to the room.
+- By hand: load the [`christmas/`](christmas) folder as btm's
+  [user guide](https://github.com/ozgb/btm/blob/v0.2.0/USER_GUIDE.md#loading-a-mod) says, with `--mod-set`.
 
-To build the whole mod you need [uv](https://docs.astral.sh/uv/) and Total Annihilation:
+To build the mod from its source you need [uv](https://docs.astral.sh/uv/):
 
     uv run build.py --game path/to/totala
 
-It puts the mod in btm's mod store and prints the digest to give to `--mod-set`. `play.sh` does that and starts a btm that was
-built from source.
-
-## The whole mod in a lobby room
-
-A room's mod is the shareable one, which everyone downloads. The rest is only looks and sounds, so each player can add it for
-themselves, whatever the others have:
-
-    LOBBY=path/to/btm-lobby GAME=path/to/totala ./lobby.sh
-
-It builds the hats, lights, snowballs, jingles and music from your game, and starts btm-lobby so that its matches load them. To do
-it by hand, give btm the digest that `build.py --extras` prints, as a `--client-mod`.
+It puts the mod in btm's mod store and prints its digest. `play.sh` does that and starts a btm that was built from source, and
+`tools/release.sh` makes a new version in `christmas/` and pushes it.
 
 ## Switching features off
 
@@ -52,7 +41,7 @@ part of the match: `build.py --skip snowman` makes a mod without him, for `--cli
 
 ## Credits
 
-- The game, and the art, sounds and music that the whole mod is made from: Total Annihilation, by Cavedog Entertainment. The
+- The game, and the art, sounds and music that the mod is made from: Total Annihilation, by Cavedog Entertainment. The
   Snowman's definition and his bullets start from the game's own, and his build picture shows its textures.
 - "Ho Ho Ho": https://www.youtube.com/watch?v=8lFjrAj-vrk
 - Sleigh bells: https://www.youtube.com/watch?v=VuaUHJFbtkI

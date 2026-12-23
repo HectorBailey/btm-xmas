@@ -7,9 +7,7 @@ mod; built with --skip snowman it only changes what one player sees and hears, a
 a switch of its own for each player: --client-setting DIGEST:music=0, or the game's mod menu (F10) for those made of scripts
 alone. play.sh builds the mod and starts the game with it.
 
-With --shareable the mod has only the features that hold none of the game's own models, sounds or pictures. That is the one in
-christmas/, which btm-lobby finds. With --extras it has only the others, as a --client-mod to play beside that one: lobby.sh
-does so. The files of the whole mod are edits of the game's own, and are never committed.
+christmas/ holds the version that btm-lobby finds, which tools/release.sh makes.
 """
 
 from __future__ import annotations
@@ -46,7 +44,6 @@ FEATURES = {
     "music": "music",
     "snowman": "",
 }
-SHAREABLE = ("snow", "settle", "tracks", "nano", "selection", "presents", "dgun", "snowman")
 
 # The game and its display each number the units, sounds and more from these, and must read the same ones (btm's specs/mods.md, 2).
 SHARED = (".TDF", ".FBI", ".COB", ".OTA", ".TNT")
@@ -80,7 +77,7 @@ def fold(path: str) -> str:
     return path.replace("\\", "/").upper()
 
 
-def manifest(name: str, features: dict[str, list[Part]], new: Callable[[str], bool]) -> bytes:
+def manifest(features: dict[str, list[Part]], new: Callable[[str], bool]) -> bytes:
     """The Snowman's parts are the match's, and he has no switch. Every other part is unsynced, so that it never reaches the
     simulation, and is used when its feature's switch is on. A file that is new to the game is there in any case, as nothing
     but the feature uses it: the mod menu can't change a switch that a data part hangs on during a match."""
@@ -107,7 +104,7 @@ def manifest(name: str, features: dict[str, list[Part]], new: Callable[[str], bo
     if len(entries) > 4096:
         raise SystemExit(f"{len(entries)} parts, and a mod holds at most 4096")
     switches = [{"name": FEATURES[f], "type": "bool", "default": True, "scope": "client"} for f in features if FEATURES[f]]
-    doc = {"format": 1, "name": name, "version": VERSION, "parts": entries, "settings": switches}
+    doc = {"format": 1, "name": NAME, "version": VERSION, "parts": entries, "settings": switches}
     if any(e["kind"] == "lua" for e in entries):
         doc["requires"] = {"client_lua": 1}
     return (json.dumps(doc, indent=1) + "\n").encode()
@@ -119,15 +116,12 @@ def main() -> None:
     ap.add_argument("--store", type=Path, default=default_store(), help="the mod store to write to")
     ap.add_argument("--only", action="append", default=[], help="build only this feature (may repeat)")
     ap.add_argument("--skip", action="append", default=[], help="leave this feature out (may repeat)")
-    which = ap.add_mutually_exclusive_group()
-    which.add_argument("--shareable", action="store_true", help="only the features that hold none of the game's own files")
-    which.add_argument("--extras", action="store_true", help="only the features that --shareable leaves out")
     ap.add_argument("--out", type=Path, help="also write every data part as a plain file under this folder, to look at")
     args = ap.parse_args()
 
-    ctx = Context(game_dir=args.game.expanduser(), cache_dir=Path(__file__).parent / ".cache", options={"shareable": args.shareable})
+    ctx = Context(game_dir=args.game.expanduser(), cache_dir=Path(__file__).parent / ".cache")
     ctx.cache_dir.mkdir(exist_ok=True)
-    names = [f for f in FEATURES if (not args.only or f in args.only) and f not in args.skip and not (args.shareable and f not in SHAREABLE or args.extras and f in SHAREABLE)]
+    names = [f for f in FEATURES if (not args.only or f in args.only) and f not in args.skip]
     features: dict[str, list[Part]] = {}
     for name in names:
         feature = importlib.import_module(f"xmas.features.{name}")
@@ -144,7 +138,7 @@ def main() -> None:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(p.data)
     print(f"store: {store}", file=sys.stderr)
-    print(put(store, manifest(f"{NAME} extras" if args.extras else NAME, features, lambda path: not ctx.exists(path))))
+    print(put(store, manifest(features, lambda path: not ctx.exists(path))))
 
 
 if __name__ == "__main__":

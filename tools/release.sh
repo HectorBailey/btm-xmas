@@ -1,5 +1,5 @@
 #!/bin/sh
-# Makes a new version of the shareable mod, pushes it, and prints the link to publish in btm-lobby:
+# Makes a new version of the mod, pushes it, and prints the link to publish in btm-lobby:
 #
 #     tools/release.sh 1.1
 #
@@ -12,7 +12,7 @@ case $version in *[!0-9.]*) echo "a version is digits and dots, as 1.1" >&2; exi
 [ -z "$(git status --porcelain)" ] || { echo "commit your other changes first" >&2; exit 1; }
 grep -q "^VERSION = \"$version\"\$" build.py && { echo "$version is the version now; give a higher one" >&2; exit 1; }
 sed -i "s/^VERSION = .*/VERSION = \"$version\"/" build.py
-digest=$(uv run build.py --game "${GAME:-$HOME/.rwe/Data}" --shareable)
+digest=$(uv run build.py --game "${GAME:-$HOME/.rwe/Data}")
 new=$(mktemp -d)
 uv run tools/lay_out.py "$digest" "$new/christmas" >&2
 rm -r christmas
