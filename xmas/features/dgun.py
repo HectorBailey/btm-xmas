@@ -3,8 +3,9 @@
 Both sides' D-Guns play sounds/disigun1.wav (weapons/weapons.tdf) and nothing else in the game does, so the file is
 replaced: the voice, over the game's own zap. The voice is the recording assets/hohoho.wav, which is not in the repository;
 without it, one made here from nothing (a glottal source through the formants of "oh") stands in.
-The D-Gun's explosion, sounds/xplomas2.wav, is also its own. It is as loud as the voice and starts again at every hit, which
-left only the first "ho" to be heard, so a soft thump takes its place.
+The D-Gun's explosion, sounds/xplomas2.wav, is also its own. It starts again in every frame that the shot rolls along the ground, and
+btm plays eight sounds at once and stops the oldest for a new one: that was the voice. So the file has no sound in it, and btm
+then starts none.
 """
 
 from __future__ import annotations
@@ -133,20 +134,6 @@ def mix(zap: np.ndarray, rate: int) -> np.ndarray:
     return audio.limit(out, RATE, 0.95)
 
 
-def thump(boom: np.ndarray, rate: int) -> np.ndarray:
-    """The start of the explosion alone, dull and quiet: it sounds again for everything the shot goes through, over the voice."""
-    boom = audio.resample(boom, rate, RATE)[: int(0.45 * RATE)]
-    boom = signal.lfilter(*signal.butter(2, 350, fs=RATE), boom)
-    boom *= np.linspace(1, 0, len(boom)) ** 1.5
-    return boom * 10 ** ((to_usual(boom) - 13) / 20)
-
-
-def to_usual(x: np.ndarray) -> float:
-    """What brings x to the usual loudness of the game's effects (dB)."""
-    return -12 - audio.peak_loudness(x, RATE)
-
-
 def build(ctx: Context) -> list[Part]:
     rate, zap = audio.read_wav(ctx.read(SOUND))
-    boom_rate, boom = audio.read_wav(ctx.read(HIT))
-    return [data(SOUND, audio.write_wav(mix(zap, rate))), data(HIT, audio.write_wav(thump(boom, boom_rate)))]
+    return [data(SOUND, audio.write_wav(mix(zap, rate))), data(HIT, audio.write_wav(np.zeros(0)))]
