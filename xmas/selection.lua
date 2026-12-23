@@ -1,9 +1,9 @@
--- The box round a selected unit is a Christmas shape instead: a gold star that twinkles round one that moves, and a tree with
+-- The box round a selected unit is a Christmas shape instead: a green star round one that moves, and a tree with
 -- a star on top round a building.
 -- A shape's places are measured from the unit's middle, right and down; 1 is as far as the corners of its box.
 
 -- places in the game's palette
-local GOLD, LEMON, WHITE, GREEN = 209, 193, 255, 250
+local GOLD, LEMON, GREEN = 209, 193, 250
 -- the right half of the tree, from the top down
 local TREE = { { 0, -1.7 }, { 0.65, -0.85 }, { 0.35, -0.85 }, { 1.05, 0.05 }, { 0.6, 0.05 }, { 1.45, 1.1 }, { 0.25, 1.1 }, { 0.25, 1.45 }, { 0, 1.45 } }
 
@@ -40,7 +40,7 @@ end
 Client.on("selection", function(box)
   local x, y, r = box.x, box.y, box.radius
   if not building(box.unit) then
-    star(x, y + 0.08 * r, 1.3 * r, 0.62 * r, { GOLD, GOLD, LEMON, GOLD, WHITE })
+    star(x, y + 0.08 * r, 1.3 * r, 0.62 * r, { GREEN })
     return true
   end
   for i = 2, #TREE do
