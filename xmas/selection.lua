@@ -40,7 +40,7 @@ end
 Client.on("selection", function(box)
   local x, y, r = box.x, box.y, box.radius
   if not building(box.unit) then
-    star(x, y + 0.08 * r, 1.75 * r, 0.95 * r, { GOLD, GOLD, LEMON, GOLD, WHITE })
+    star(x, y + 0.08 * r, 1.3 * r, 0.62 * r, { GOLD, GOLD, LEMON, GOLD, WHITE })
     return true
   end
   for i = 2, #TREE do
