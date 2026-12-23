@@ -7,6 +7,9 @@ the shot plays them round and round, so the ball rolls. Lasers, lightning and fl
 They burst into a puff of snow: the explosions they end in, in the same file, are repainted too. A client mod cannot give a
 weapon another explosion, and these are shared: lasers and the D-Gun hit with a machine gun's, and missiles and bombs with
 most cannons'. The heaviest guns' (Explode2) is also that of dying units and buildings, so it keeps its fire.
+
+And they sound like it (xmas/snowsounds.py): the weapons' firing sounds are theirs alone, and the sounds of their hits, some of which
+missiles, bombs and a few lasers share, are splats, with a dull boom left under those that go with bigger things.
 """
 
 from __future__ import annotations
@@ -15,6 +18,7 @@ import math
 
 import numpy as np
 
+from .. import audio, snowsounds
 from ..context import Context, Part, data
 from ..gaf import Frame, Gaf
 
@@ -113,4 +117,9 @@ def build(ctx: Context) -> list[Part]:
             gaf.replace(entry, i, wanted)
             if gaf.frame(entry, i) != wanted:
                 raise ValueError(f"{FILE}: {entry} does not read back")
-    return [data(FILE, bytes(gaf.data))]
+    parts = [data(FILE, bytes(gaf.data))]
+    for seed, name in enumerate((*snowsounds.THROWS, *snowsounds.LANDINGS)):
+        path = f"sounds/{name}.wav"
+        rate, x = audio.read_wav(ctx.read(path))
+        parts.append(data(path, audio.write_wav(snowsounds.made(name, audio.resample(x, rate, audio.RATE), seed))))
+    return parts
