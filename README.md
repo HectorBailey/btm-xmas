@@ -25,9 +25,10 @@ A Christmas mod for Total Annihilation, played with [btm](https://github.com/ozg
 
 You need your own copy of Total Annihilation and [uv](https://docs.astral.sh/uv/). The mod is made from your game's files.
 
-    BTM=path/to/btm ./play.sh --size native --fullscreen
+    BTM=path/to/btm GAME=path/to/totala ./play.sh --size native --fullscreen
 
-`play.sh` builds both mods and starts the game. Each feature has a switch: `--no-music`, `--no-snow`, `--no-tracks`,
+`BTM` is btm's source folder, with `playtest` built with `--release --features jit,mods`. `play.sh` builds both mods and
+starts the game. To play with a released btm, run `build.py` and `snowman.py`, and give it the digests that they print. Each feature has a switch: `--no-music`, `--no-snow`, `--no-tracks`,
 `--no-snowman` and so on, for each name in `FEATURES` in `build.py`.
 
 ## Credits
