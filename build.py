@@ -23,7 +23,7 @@ from xmas.context import Context, Part
 NAME = "Christmas"
 VERSION = "0.1"
 # In load order of the parts. A feature that fails stops the build unless --skip names it.
-FEATURES = ["hats", "elves", "lights", "trees", "presents", "snowballs", "dgun", "select", "music", "snow", "settle", "selection"]
+FEATURES = ["hats", "elves", "lights", "trees", "presents", "snowballs", "dgun", "select", "music", "snow", "settle", "tracks", "selection"]
 
 # The game and its display each number the units, sounds and more from these, and must read the same ones (btm's specs/mods.md, 2).
 SHARED = (".TDF", ".FBI", ".COB", ".OTA", ".TNT")

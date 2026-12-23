@@ -22,7 +22,7 @@ while [ "$n" -gt 0 ]; do
   shift
   n=$((n - 1))
   case $a in
-  --no-hats|--no-elves|--no-lights|--no-trees|--no-dgun|--no-select|--no-music|--no-snow|--no-settle|--no-presents|--no-snowballs|--no-selection) set -- "$@" --client-setting "$mod:${a#--no-}=0" ;;
+  --no-hats|--no-elves|--no-lights|--no-trees|--no-dgun|--no-select|--no-music|--no-snow|--no-settle|--no-presents|--no-snowballs|--no-selection|--no-tracks) set -- "$@" --client-setting "$mod:${a#--no-}=0" ;;
   --no-snowman) snowman= ;;
   *) set -- "$@" "$a" ;;
   esac

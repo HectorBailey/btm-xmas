@@ -54,13 +54,48 @@ local function patch(i, j)
   return 1 | x << 1 | (z - h // 2 + 256) << 17 | need << 33 | (r % 4 + 1) << 41
 end
 
+-- The pictures' own pixels, to know where there is snow and where the ground shows through: where each picture's begin in the file.
+local file, pixels = Client.file("anims/xmassnow.gaf"), {}
+for shape = 1, 4 do
+  local entry = string.unpack("<I4", file, 13 + 4 * (shape - 1))
+  for level = 1, 12 do
+    local frame = string.unpack("<I4", file, entry + 41 + 8 * (level - 1))
+    pixels[shape * 16 + level] = string.unpack("<I4", file, frame + 17) + 1
+  end
+end
+local full_w, full_h = 2 * half_w, 2 * half_h
+local CLEAR = 9
+
+-- whether snow lies on a pixel of the map's flat picture, where the ground is this high
+local cover = 0
+local function snow(x, y, high)
+  -- a patch reaches this far around its middle, which is 8 to 23 pixels into its square
+  local i0, i1 = max(0, (x - half_w - 23) // APART), (x + half_w - 8) // APART
+  -- and is drawn further up by half the ground's height, which is much the same all over it
+  local down = y + high // 2
+  local j0, j1 = max(0, (down - half_h - 31) // APART), (down + half_h) // APART
+  for j = j0, j1 do
+    for i = i0, i1 do
+      local p = kept[j * 4096 + i]
+      if p and p ~= 0 then
+        local u, v = x - (p >> 1 & 65535) + half_w, y - (p >> 17 & 65535) + 256 + half_h
+        if u >= 0 and u < full_w and v >= 0 and v < full_h then
+          local level = floor(min(12, (cover - (p >> 33 & 255)) // 9 + 1))
+          if level > 0 and file:byte(pixels[(p >> 41) * 16 + level] + v * full_w + u) ~= CLEAR then return true end
+        end
+      end
+    end
+  end
+  return false
+end
+
 Client.on("drawground", function()
   local view = UI.state()
   if not width then
     width, depth, sea = Map.size()
     width, depth = 16 * width, 16 * depth
   end
-  local cover = FIRST + (DEEP - FIRST) * min(1, Client.tick() / LONG)
+  cover = FIRST + (DEEP - FIRST) * min(1, Client.tick() / LONG)
   local vx, vy = view.viewX - view.scrollX - half_w, view.viewY - view.scrollZ - half_h
   local w, h = view.viewW, view.viewH
   local i0, i1 = max(0, (view.scrollX - 48) // APART), min(width // APART - 1, (view.scrollX + w + 48) // APART)
@@ -99,4 +134,6 @@ Client.on("drawground", function()
     end
   end
   for k, x in pairs(xs) do Draw.images(images[k], x, ys[k]) end
+  -- xmas/tracks.lua, when it is on
+  if Tracks then Tracks(view, view.viewX - view.scrollX, view.viewY - view.scrollZ, snow) end
 end)
