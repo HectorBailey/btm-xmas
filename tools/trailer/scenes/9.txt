@@ -1,0 +1,27 @@
+ticks 9000
+game_type 2
+map The Pass
+game_seed 1
+crt_seed 1
+start_positions fixed
+mapping 0
+line_of_sight 0
+player0.controller human
+player0.side ARM
+player0.metal 9000
+player0.energy 9000
+player1.controller ai
+player1.side CORE
+
+
+spawn 2 0 ARMCOM 610 970
+spawn 2 1 CORSTORM 690 961
+spawn 2 1 CORAK 690 979
+spawn 2 1 CORSTORM 710 961
+spawn 2 1 CORAK 710 979
+spawn 2 1 CORSTORM 730 961
+spawn 2 1 CORAK 730 979
+spawn 2 1 CORSTORM 750 961
+spawn 2 1 CORAK 750 979
+spawn 2 1 CORSTORM 770 961
+spawn 2 1 CORAK 770 979

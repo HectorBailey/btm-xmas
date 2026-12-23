@@ -1,0 +1,31 @@
+ticks 9000
+game_type 2
+map The Pass
+game_seed 1
+crt_seed 1
+start_positions fixed
+mapping 0
+line_of_sight 0
+player0.controller human
+player0.side ARM
+player0.metal 9000
+player0.energy 9000
+player1.controller ai
+player1.side CORE
+spawn 2 0 ARMROCK 460 1110
+spawn 2 0 ARMROCK 490 1130
+spawn 2 0 ARMROCK 520 1150
+spawn 2 1 CORLAB 690 960
+spawn 2 1 CORSOLAR 820 870
+spawn 2 1 CORSOLAR 820 1010
+spawn 2 1 CORMEX 590 870
+spawn 2 1 CORWIN 770 1090
+spawn 2 1 CORVP 910 950
+spawn 2 0 ARMPNIX 190 750
+spawn 2 0 ARMPNIX 260 802
+spawn 2 0 ARMPNIX 190 854
+spawn 2 0 ARMPNIX 260 906
+spawn 2 0 ARMPNIX 190 958
+spawn 2 0 ARMPNIX 260 1010
+spawn 2 0 ARMPNIX 190 1062
+spawn 2 0 ARMPNIX 260 1114

@@ -1,0 +1,29 @@
+ticks 9000
+game_type 2
+map The Pass
+game_seed 1
+crt_seed 1
+start_positions fixed
+mapping 0
+line_of_sight 0
+player0.controller human
+player0.side ARM
+player0.metal 9000
+player0.energy 9000
+player1.controller ai
+player1.side CORE
+spawn 2 0 ARMSNOW 580 830
+spawn 2 0 ARMSNOW 630 905
+spawn 2 0 ARMSNOW 580 980
+spawn 2 0 ARMSNOW 630 1055
+spawn 2 1 CORAK 770 810
+spawn 2 1 CORAK 820 842
+spawn 2 1 CORAK 870 874
+spawn 2 1 CORAK 770 906
+spawn 2 1 CORAK 820 938
+spawn 2 1 CORAK 870 970
+spawn 2 1 CORAK 770 1002
+spawn 2 1 CORAK 820 1034
+spawn 2 1 CORAK 870 1066
+spawn 2 1 CORAK 770 1098
+spawn 2 1 CORRAID 970 950

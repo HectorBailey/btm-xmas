@@ -1,0 +1,24 @@
+ticks 9000
+game_type 2
+map The Pass
+game_seed 1
+crt_seed 1
+start_positions fixed
+mapping 0
+line_of_sight 0
+player0.controller human
+player0.side ARM
+player0.metal 9000
+player0.energy 9000
+player1.controller ai
+player1.side CORE
+spawn 2 0 ARMBULL 370 970
+spawn 2 0 ARMBULL 290 1050
+spawn 2 0 ARMSTUMP 460 1020
+spawn 2 0 ARMSTUMP 390 1100
+spawn 2 0 ARMFLASH 490 920
+spawn 2 0 ARMFLASH 530 1100
+spawn 2 0 ARMPW 550 980
+spawn 2 0 ARMPW 570 1040
+spawn 2 0 ARMHAM 280 940
+spawn 2 0 ARMWAR 480 1150

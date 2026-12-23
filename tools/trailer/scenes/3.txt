@@ -1,0 +1,22 @@
+ticks 9000
+game_type 2
+map The Pass
+game_seed 1
+crt_seed 1
+start_positions fixed
+mapping 0
+line_of_sight 0
+player0.controller human
+player0.side ARM
+player0.metal 9000
+player0.energy 9000
+player1.controller ai
+player1.side CORE
+spawn 2 0 ARMCK 640 960
+spawn 2 0 ARMCV 730 970
+spawn 2 0 ARMCA 650 1030
+spawn 2 0 ARMACK 820 990
+spawn 2 0 ARMACV 810 920
+spawn 2 0 ARMVP 540 1030
+spawn 2 0 ARMWIN 560 890
+spawn 2 0 ARMMEX 860 1060
