@@ -1,7 +1,7 @@
 {
  "format": 1,
  "name": "Christmas",
- "version": "1.0",
+ "version": "1.1",
  "parts": [
   {
    "kind": "lua",
@@ -150,7 +150,7 @@
   },
   {
    "kind": "data",
-   "digest": "092e33f8c95d870b4ddffea8d457ebf77fad6ebc72a111c5e1d5d3879fe41def",
+   "digest": "903fcadd27cbd3b65180ccc73f71ce92fb016f131986ffb308ba3def48e187bd",
    "path": "sounds/disigun1.wav",
    "synced": false,
    "when": "ho_ho_ho"
@@ -161,6 +161,1240 @@
    "path": "sounds/xplomas2.wav",
    "synced": false,
    "when": "ho_ho_ho"
+  },
+  {
+   "kind": "data",
+   "digest": "6cf5a391a1c131eecdc6580a700382c38ec84d7de1b49a0c0340495b9a54311c",
+   "path": "objects3d/armcom.3do",
+   "synced": false,
+   "when": "santa_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "6cf5a391a1c131eecdc6580a700382c38ec84d7de1b49a0c0340495b9a54311c",
+   "path": "objects3d/armdecom.3do",
+   "synced": false,
+   "when": "santa_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "4b24022e8a1a0dae0fac9e65f53c31dafbe404a869016cff3d7310bcf9621e83",
+   "path": "objects3d/corcom.3do",
+   "synced": false,
+   "when": "santa_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "4b24022e8a1a0dae0fac9e65f53c31dafbe404a869016cff3d7310bcf9621e83",
+   "path": "objects3d/cordecom.3do",
+   "synced": false,
+   "when": "santa_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "fa9daf6edb13e30eaa92af72a7c397fba84a9edf6ba51082ab2386619d2a231e",
+   "path": "objects3d/armck.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "89dbb2b21566c4bc3075f81488d934ffea4a31025257312357b21ccc749fe29f",
+   "path": "objects3d/armack.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "37e24ccad67322282fbcaa594b07875c121eba23639479d965779898fcc52b4a",
+   "path": "objects3d/corck.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "c19d92605624e12a30a9794fd3dbebe5b81295f0b1ec7c6ed220cb427fdc8031",
+   "path": "objects3d/corack.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "e48218d1e726a896b8333caeb1273ae4fc33bac1b0f79805534c3f2c952e084d",
+   "path": "objects3d/armcv.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "b7fd4edee29db801f9936c5820af953b1f65a76d56f2f3260bae52461bb709cb",
+   "path": "objects3d/armacv.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "2227f8eb89c290f1c5ce7d95db3695debd1607462acd1fb687e7c83c25d08fa3",
+   "path": "objects3d/armch.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "360cf95305145a9ea2a741b2c956542ff97c6174d8b796770482e054fd008b60",
+   "path": "objects3d/corcv.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "f9faa6a30462f660184106ddde984584e197eb09b393a86e8c23f6e3e93b1f3c",
+   "path": "objects3d/coracv.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "19ccb6d0f9960055e7de69399fb1f17d49b2d2ee5626cd508b794478f4f72efd",
+   "path": "objects3d/corch.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "063db8c06af61275c5982855f3d7652005ad0477d5016a71e442295a5e2aa563",
+   "path": "objects3d/armcs.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "657c7a9a7a3ac485e3beeebcaaf9ef0f84cb9f4fc9c82b9a15638f841d0b1220",
+   "path": "objects3d/corcs.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "df1ab9ec44f2006e4e6cace7c22510cd1fc8867af5c2b52e0ee134891327472b",
+   "path": "objects3d/armacsub.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "647db1a5415dcc194c18a4f0248642666a5c55d40fe4a5d3ba4081f782e3dc30",
+   "path": "objects3d/coracsub.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "16d68bebccaa72f1c8e955154490920fdd6ad5b6af2af40eaa94bf125f67fd83",
+   "path": "objects3d/armca.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "e2d76970d209538903a6b88f5d52d4eed2511f7f7cab41babd4f13b454b2c3f1",
+   "path": "objects3d/armaca.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "f0227c44c23e6651b1e7100249da33f2d0cb5de029d3f8a4c2dbc1a4586dfd44",
+   "path": "objects3d/armcsa.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "66799bb66f106493c0704b1e033a8843ab8c3216996df948a867bb6246f0857e",
+   "path": "objects3d/corca.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "343c415ea860b72c724786cff2e9a78d74bb6d4afff9f06567e007f2566193b9",
+   "path": "objects3d/coraca.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "2029d840950ee9e976736c92953b235624beeb94b35bf9704713b61f37e9a41f",
+   "path": "objects3d/corcsa.3do",
+   "synced": false,
+   "when": "elf_hats"
+  },
+  {
+   "kind": "data",
+   "digest": "c7c98415a3c9c1fc7f7fae416763d7be36c879596daac02866506d5435338d04",
+   "path": "textures/xmaslite.gaf",
+   "synced": false
+  },
+  {
+   "kind": "data",
+   "digest": "3a06bfd4be6f81a8980e147b3ecdb9367cab995845255710c6ca7622d4f31657",
+   "path": "objects3d/armmex.3do",
+   "synced": false,
+   "when": "lights_on_buildings"
+  },
+  {
+   "kind": "data",
+   "digest": "25ec96c7d05d87ed858ed9b175c2284fbc6297b66796262a96cfe9c9c437e757",
+   "path": "objects3d/cormex.3do",
+   "synced": false,
+   "when": "lights_on_buildings"
+  },
+  {
+   "kind": "data",
+   "digest": "abc4454d35b927b5b68c37825b47af746e2a25632fac7a2e94acebeda303f015",
+   "path": "objects3d/armmoho.3do",
+   "synced": false,
+   "when": "lights_on_buildings"
+  },
+  {
+   "kind": "data",
+   "digest": "3404408605ef0f34aa38566a8a3f1efaaf1d70a8c0b26dc22eeb432fc3c0e49b",
+   "path": "objects3d/cormoho.3do",
+   "synced": false,
+   "when": "lights_on_buildings"
+  },
+  {
+   "kind": "data",
+   "digest": "7f1a648006c62acb5a3cfec751d1e77cdad0287d71f2606dc02c315b345143d2",
+   "path": "objects3d/armsolar.3do",
+   "synced": false,
+   "when": "lights_on_buildings"
+  },
+  {
+   "kind": "data",
+   "digest": "c9d7521e50c14568591eabe0a81ba6155fc32c632ccd01ac5d586a84e5d01f50",
+   "path": "objects3d/corsolar.3do",
+   "synced": false,
+   "when": "lights_on_buildings"
+  },
+  {
+   "kind": "data",
+   "digest": "71693e79c48accca2b767bfd17d8c0bc3eb3373cbac67002446a8f9b78f2f47b",
+   "path": "objects3d/armwin.3do",
+   "synced": false,
+   "when": "lights_on_buildings"
+  },
+  {
+   "kind": "data",
+   "digest": "b6e8fe2a09a0077637dfdadf3b606452e82dc7293d401b0815ffd04d356a0ca4",
+   "path": "objects3d/corwin.3do",
+   "synced": false,
+   "when": "lights_on_buildings"
+  },
+  {
+   "kind": "data",
+   "digest": "e6767ec738d3818cd98d71679c5c52a25780ec0a013ec1a0600d57dca67146ec",
+   "path": "anims/archipalms.gaf",
+   "synced": false,
+   "when": "lights_on_trees"
+  },
+  {
+   "kind": "data",
+   "digest": "4ff58643ea1410f79f2dac127ce94beaf455630dc03a682dc4868d7a1ab317af",
+   "path": "anims/archipelago.gaf",
+   "synced": false,
+   "when": "lights_on_trees"
+  },
+  {
+   "kind": "data",
+   "digest": "fc959b8f6cfbc26e8001831625a8a7fb00af76702fb2dd45e1a4c5792e2bd97f",
+   "path": "anims/architrees.gaf",
+   "synced": false,
+   "when": "lights_on_trees"
+  },
+  {
+   "kind": "data",
+   "digest": "a1887f35c3ddcd7bfba3d51bcfb280fd043d8b2b2de24a8c48c8bb7842aaea13",
+   "path": "anims/short-tree.gaf",
+   "synced": false,
+   "when": "lights_on_trees"
+  },
+  {
+   "kind": "data",
+   "digest": "c3fe79d06baa32633ad5491cdfa753961c228be576edfdaa299a0a44289df4bf",
+   "path": "anims/tall-tree.gaf",
+   "synced": false,
+   "when": "lights_on_trees"
+  },
+  {
+   "kind": "data",
+   "digest": "5efc4138909e7fc5f2b014e1840fff897f669127bc9db3b1666419700d22bf02",
+   "path": "anims/trees.gaf",
+   "synced": false,
+   "when": "lights_on_trees"
+  },
+  {
+   "kind": "data",
+   "digest": "25fba23f38172650dd53c8ea112ea5fdbcf3904f4e43842b37141bf0f637394b",
+   "path": "anims/tuber-tree.gaf",
+   "synced": false,
+   "when": "lights_on_trees"
+  },
+  {
+   "kind": "data",
+   "digest": "a3b9c77a6a1601fb81c55adaf64184c18a6ce1fa27b483f250d8f6879aeb60d9",
+   "path": "anims/fx.gaf",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "f159697367d39561b5bacca394222c7611e1d9e74c12540af7e5ee124dc3bae4",
+   "path": "sounds/armsml2.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "f2ab3efe11f8842ce76f905a0cd27e4503a122663fa3e1e68f505d3c715b27c5",
+   "path": "sounds/armsml3.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "5ff06ad22f5174387a2aa69b17a59ec1c8d3b5d4eae49053035bf545f03081de",
+   "path": "sounds/mavgun2.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "22e356a43141865486deec3caa8f026c2afd3d22856c06bc38ca1751a8ee2a8d",
+   "path": "sounds/canlite2.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "188299bd8489ade2a72fc2a19b55c6b0f114b0b423499320343ca5494087d134",
+   "path": "sounds/canlite3.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "c6efa3d20ee9c816c24d5fc78518f6973757302f5fbfaddc3407dec8a133fa5a",
+   "path": "sounds/krogun1.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "9d8dd7ab7b53a4de4c38b8a719345ddca56779fb9720fecc8e431939725f2631",
+   "path": "sounds/cannon1.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "3328af9854ac63b3a751b2527beb479c3881bffa2f4a0bacacd120ff9bf52fa9",
+   "path": "sounds/cannon2.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "eed4db030d82d25ce955ec57581e145df20631be6ad6691a14ee1f6548be2e06",
+   "path": "sounds/cannon3.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "5cb267b7c421d124ebcc2ea9102628189ddbd384b5eb9069f494107a5f8cd2f7",
+   "path": "sounds/cannhvy1.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "c893e37a384381d32470ee7f25824d0f0d3e1158974ca67c812991302072b4a2",
+   "path": "sounds/cannhvy2.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "90bf46eceec66da4010f4abf962b04fb18b3b8c6094fe6bd3e23ae3fe9541821",
+   "path": "sounds/cannhvy5.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "67e9f4172b969290b62340a659d2b832647ea824e8375ac6b879935e7fd903c0",
+   "path": "sounds/xplonuk3.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "23442744b0265e63f08d84cc4f216f86b4c05b52cd1dfaa81f654f16db4c05f8",
+   "path": "sounds/xplonuk4.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "8cbc955edc2a3b71a35e1f22b8b93473663baba168699d3da634fa7199de13ba",
+   "path": "sounds/lasrhit1.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "e1925228466034e1a72720a99a94043824d37967b55dcf505f22ccbfb871b09e",
+   "path": "sounds/xplosml3.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "9f74b4417b1c1544b1528763d31c4965e2cc4d660e9b1ebcc1b9bf29732e5f9a",
+   "path": "sounds/xplosml4.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "625d8fab69414c3398bae0d849fa128a36abcb6f9412201bb9970dd333c42f31",
+   "path": "sounds/xplomed3.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "613260d907b9f1cc85a2256756e10e2056a6090b6c7780c71c4af926ca913539",
+   "path": "sounds/xplomed2.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "503872d4579c08b1b16a489a3d6f26ec1865a1ae928bd6c0a8370fe094da74e6",
+   "path": "sounds/xplomed4.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "da4f5ac7b08ad167c97ea968f6a5221d5d89e43d1b5f1dd1ad2ff7e428bae05b",
+   "path": "sounds/xplonuk1.wav",
+   "synced": false,
+   "when": "snowballs"
+  },
+  {
+   "kind": "data",
+   "digest": "efc1b065f643ff7400a9f642019d1f07c739d17e2bffbcba9537a6b4a87abd79",
+   "path": "sounds/amphsel1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "c4fa2717f1a182386019237fc6324985eea3def47cfd3a4fbfc050c8090f838b",
+   "path": "sounds/anni.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "12bdd112906bcbee765c461207c71f5072356d01de5e8fd92fc1430ae938a588",
+   "path": "sounds/doom.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "c278a6bbfc2d62db38a631cd495a12813f6b6ccf76f3477b85d744cd885d50d1",
+   "path": "sounds/drone1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "e2eaec570c6bc723a7ac034e7e989bc03e52b9eb60d39add083fe488681cd7c4",
+   "path": "sounds/fusion1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "b9d15832ade7da2250ac723c842a2ca759484719a374e417189db6b7dc062005",
+   "path": "sounds/fusion2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "9a1fd22aac57fad5f4e611d7216598b815c7a2fc60d761b9308a504ba1d905e8",
+   "path": "sounds/gantsel1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "37440f2d29143e3c2de28b12eb8a63cf6adcbf4bf83bbbd9679c159cc9cb8464",
+   "path": "sounds/geothrm1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "80d9807f5a8668366c21b404fe536f1884ed813c59b34567f507ab6f2431d5ed",
+   "path": "sounds/geothrm2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "b8e09ee2d5de86dd669f47229b1d080a2284f25423709246ce86acd0150a86c9",
+   "path": "sounds/hoversl1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "637649962b15f0ddba38eacd9a2bbd4f75f0663897e3b598934dd5be22f9aa0e",
+   "path": "sounds/hoversl2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "d9df4eaf7980b8834d478dc6076395adcfa1c84b9f6321c574da86a6b926f633",
+   "path": "sounds/hovlgsl1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "2a11ca2f621203872364662ff179d990436f64fb2d1522875cea7273aab9a824",
+   "path": "sounds/hovlgsl2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "30fa4caca8411b0bd87b80782dd57121511676005b99718c4fb14e1d328d9c58",
+   "path": "sounds/hovmdsl1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "71df6acea22832b53e1df070226a0a32f27dc7883262c7ad748c5d99ddf5574a",
+   "path": "sounds/hovmdsl2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "1d677521f0cbb8ef2874fe4699bb6b9b705cc180dcecce877fca207ab03a7831",
+   "path": "sounds/hovsmsl1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "cb5310e5120da40b0651a9dd74d6f89fb237afd262d6c34f55ca5a3971d2e59f",
+   "path": "sounds/hovsmsl2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "e31deffc9fb5add7931a79cbe99acd607ae514b9888d67bc60666eca84bdd0ef",
+   "path": "sounds/kbarmsel.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "f10b32a613893391e094bd85b90529bf8b61cd3b901539fee936514b1a2813cc",
+   "path": "sounds/kbcorsel.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "77135f166b234dbd24d269ceff5db787023eb972376d04ddfed9b7226ab65b8d",
+   "path": "sounds/kcarmsel.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "742ad7d174c957f31e1a71dfb554fd336e180176c4e0b121620d76eda593a8ee",
+   "path": "sounds/kccorsel.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "8cfc8a0b6c093782e5effb576e7b54c0ac4b02bddd22b3aeec280f717cc5e93c",
+   "path": "sounds/krogsel1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "cdf81bd66683ec2de068d2507e03a851dca563439df68121b8b5420885a2f963",
+   "path": "sounds/loadwtr1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "661cd7177f105c6f14ce04e9a86296450b2b0cf0d43988dac80f4c8638a7df0f",
+   "path": "sounds/loadwtr2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "e1d25912ca44e6dd39860af860b9c246e44f1b2a92b698b1b00304f0eb23498c",
+   "path": "sounds/mavbsel1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "889e49839add667d785aa584582e63b00517285538ce631bfb64adff7354e1ea",
+   "path": "sounds/metlon1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "358dd61d73294090b18da0341d31b2e8c5966d775f704238d82b10afafa5a71a",
+   "path": "sounds/metlon2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "1bf0fa24fc2716cb4a3e8f8de0865c4b49c66ff10dfb3cfe584815dc226c78d8",
+   "path": "sounds/mexon1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "b3dc61895b26fcf3dd342ad378b6b7ccc7ed0d151530327e4a600e3e9e9996c5",
+   "path": "sounds/mexon2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "5bcd301a4c7821c0764712821662737e0b8ec4f7598ef1316044dd9b5920d630",
+   "path": "sounds/minesel1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "a52291a16d2de79153134575914dd6112eefd3c03ae5bccd3c01ab24f6bac1e2",
+   "path": "sounds/minesel2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "5833ba44ef5eb23ecfd565ba8736b6fa39a07d0837c19b76a4c36ce1ab6595cc",
+   "path": "sounds/minesel3.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "828beacad540385773a14c6d188919a77957b2add6c2a7219b7314aedfaa94e2",
+   "path": "sounds/minesel4.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "399c9db9be14e19f6b3d32d7386b9cd64e178a4591a97c65b15bbd1881b38923",
+   "path": "sounds/mohoon1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "5368fc6c2ffdff32ebb0d453fbbb66f988cd38363bbde83294df3a539d594515",
+   "path": "sounds/mohoon2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "1f5035ca7772b7f1bfe5ec0235e2dc0860b9a0da8759a08fc6a4e70c1e320ca6",
+   "path": "sounds/necrsel1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "64fe9f2fcf71fbae6d6475f2b166a11d23cec99d775d534e11d7ead858e32f3b",
+   "path": "sounds/necrsel2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "6676b5546e37c91b934f379b2222c96a9b4cb7a99baa214dee37a8699c3b7182",
+   "path": "sounds/pairactv.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "dfbc955e8318f77e883395d21387641e9ce60e495f4356fceb9365e351d3c0f5",
+   "path": "sounds/phiblgto.wav",
+   "synced": false
+  },
+  {
+   "kind": "data",
+   "digest": "0b2db20c1dfa519933cec43242a36d3c42fecd56fb663c4b4063a9b93f86d489",
+   "path": "sounds/plabactv.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "519a058137ffbe95e9ef93d726f354e5631102c908871405a1fe1912210ff318",
+   "path": "sounds/pshpactv.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "576d4a5b1c84c710146a82de77d14cd0cd34e0779b6f65ef2cfb586aa8fc3a3a",
+   "path": "sounds/pvehactv.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "69967958d0dca4b05b5553703e4eeeba76717b15ff0e242eb7f145464bbd69d4",
+   "path": "sounds/radadvn1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "79162f717c12e1ae5a975bc80d78d1e899941e5020c5739be71faf96496813a3",
+   "path": "sounds/radadvn2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "4031a21d579d3948ea3f0014022be21be09037d3513e16e30dad91793116b1aa",
+   "path": "sounds/radjam1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "d9ef8b404c5179a270fe710293e35c73b4c2e55e1cf1b1c50c310523c1d6a8c2",
+   "path": "sounds/radjam2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "d51875d24ecd04ceae0419ebf7b66fc45a0088208f74673a89b805ec622c2927",
+   "path": "sounds/scorpsel.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "c84ba20047bd837ebdee18fdf2446e01469768ced64696646a45e77f85446251",
+   "path": "sounds/seaplsl1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "9798794ace8dd2ef99dde8fa97934d8a76673607fddf30d3a169fb29da03b7c0",
+   "path": "sounds/seaplsl2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "073b741a2bf8d50280320073464d06c53c3d4ade6334831a571e97298e9fe4c1",
+   "path": "sounds/seapsel1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "bd289243c6a4a52f1007c450e8eb9026d6c195b67f1e4476526ac38c0a0210ed",
+   "path": "sounds/seapsel2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "8d2c4a25f7a829b602d7e96ef7a38858e26d2367bbfeb68974b12f5b77665a55",
+   "path": "sounds/seasonr2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "6565f753d00d8839fceb700fd23b9e58a4ac6726ff989c67add2dfc86f5e53d1",
+   "path": "sounds/servlrg1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "81065a6578aeb24aa16f878b948feba0f389b55960bd73b849f3b421a9df1eaf",
+   "path": "sounds/servlrg3.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "62e188b63d0cdb023bce763ed1281e7e12fed4233f57a1e2301d8aaa357dc221",
+   "path": "sounds/servlrg4.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "877049d8f697cc62baf1ea3b748e1e8b4b2dd29b2e24bea305c110e5f70d0037",
+   "path": "sounds/servmed1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "e556b611824d9680610a9f7fbcf4cc861515b4a61c547c4a22efb44c2f67ff94",
+   "path": "sounds/servmed2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "9877e903936765d869dd2c88df0f73e15771dae32bad1ebea5d9c0894c1d612c",
+   "path": "sounds/servroc1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "9e6a0577ee05464b855f255e0d00fe9d08f57890cfcc534e747e27f9fcc6e056",
+   "path": "sounds/servsml5.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "aa2ab73f1ba51292c126246c2608f426769aa6e849fb013601ec61d519c74c0c",
+   "path": "sounds/servtny1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "faba847b9a5475e5c12d78674811f2d4195de1aa21a25b30a750bf7fdbab46ab",
+   "path": "sounds/servtny2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "df12d4157ce0815195e004c11178b6370543c0811a02a5a2a893670b4174be86",
+   "path": "sounds/sharmsel.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "2119debb01753ea5e4b1ed5c2c9948998d9b6b658419e82d0d51ee1f367c86c0",
+   "path": "sounds/shcorsel.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "1264ad8936dce1ad8d86d773d85f9604e43b249e73ae70831dca9e65354f194f",
+   "path": "sounds/snipsel1.wav",
+   "synced": false
+  },
+  {
+   "kind": "data",
+   "digest": "13254f9ffe595d291c8f6ad85e03d6add6814fa00acd06b427f2a97ea9634b48",
+   "path": "sounds/solar1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "8a9da8a29bdd28998890d49e5cfbfb018f20eb215d9eff3075ad2e822bbe9d01",
+   "path": "sounds/solar2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "cba04bb2eaecdab3051873d94e0993c15f595caa417e0670003f7cf7da7cd10b",
+   "path": "sounds/sonar1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "df172a5346f89705b7345d18ef6c73197e414efd534fabbd5ee840f9c2e1620d",
+   "path": "sounds/sonar2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "d7cf1c6e3914a9a75ac1c3a8962256f2d663b66e1bd9f751550784adbb1c8100",
+   "path": "sounds/spider.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "65e6ee67f6e7d31bd8d4199bd282ab36cc72a1b448d49c2af0e1ce22335a68de",
+   "path": "sounds/sserpsel.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "c59e5fdcdb74256d0b1fa1b2cc7c45a85f26b217adfe1e42730503553f0a0392",
+   "path": "sounds/stormtl1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "40a483cac76df466dc56a3c77b3e1d690e9c80afb2c4967796b9631952da6d71",
+   "path": "sounds/stormtl2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "26ac272ebdae55dc0ffba7384564ac559601174bc86ed23c23e29b457243e7b0",
+   "path": "sounds/storngy1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "106d4c61fda25970d7b0177ec56b23d40e0a8869fbf3f39c3256972a6ca16c9a",
+   "path": "sounds/storngy2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "6b255bdeae1fb2e64d40f3c8a06a84906e7e6187bbe0b6da4dfb389c3e7cd4b2",
+   "path": "sounds/suarmsel.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "22938a94b0e61fb90b95b22c992c6824be7e144c8216b6d6704cd7ccc20a00f8",
+   "path": "sounds/sucorsel.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "f3d3a579fa21fa3f3d6200d8e78942fe203189940e971bdbd04cf32863eee651",
+   "path": "sounds/tarmsel.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "b3da0921fdccc618208170e1661302d84472986b57e3f0b573c0c13434eadebc",
+   "path": "sounds/tcorsel.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "033dd33196c4f749d34c7044690942837ca5970d02a4f3d155e2b31ba1f2034f",
+   "path": "sounds/tidegen1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "c8013fd789d2392544d3c45f214c60d711e846c90575c9f11e0109d5f0d8f8d6",
+   "path": "sounds/tidegen2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "71b1fb8a086095aaf9d982340326bed8b2efa2c7024b16047d8d69afdaeb8d02",
+   "path": "sounds/torpadv2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "e31e5f32971a8c34bd2961d486240223f11f7d7de2da940f69728dc675ddec6d",
+   "path": "sounds/torpsel1.wav",
+   "synced": false
+  },
+  {
+   "kind": "data",
+   "digest": "f5d6fe867b701b28e7c52c77834d771757a01dd772199ef575c20144d7759574",
+   "path": "sounds/torpsel2.wav",
+   "synced": false
+  },
+  {
+   "kind": "data",
+   "digest": "3654cfb66c4f3bf834098a33721077fe982cde0735a02b46364419fad516f6cb",
+   "path": "sounds/twractv3.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "87829ae1e32c774ae0b103bb0e652f1f341f77c9b2c0301443ba784a500a8c3d",
+   "path": "sounds/twrturn3.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "e731069f956f4b3950381a2162c5c73e2e398b1300e4c165d8be5a36c6a4e47d",
+   "path": "sounds/varmsel.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "2fed9bb491b098560ff98965c5731575ffc7e15450229b51569d4d40b6d7e596",
+   "path": "sounds/vcorsel.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "4d5633b16a0a56961b2894f6629b45aec768efbc7a0fa5fcf9906645d92001fa",
+   "path": "sounds/vtolarac.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "3cd5f948591bfc1fd27e1bed7942e3cdd9c2575110ca748803dacd9dda0b20f6",
+   "path": "sounds/vtolcrac.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "564f24360d54475f207e19d5869ffedd11dc6972bc722b352e06a5f5edc0feef",
+   "path": "sounds/watfusn1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "5c7ae166daa9e7e7ab97579c8fcb57126f682bc6e316762ae51daf3571a1a399",
+   "path": "sounds/watfusn2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "ca056bd002eb4876375f71aa0599d584731184b6404b49d79a24efa4aba52596",
+   "path": "sounds/watrjam1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "16f715e7fcb71d06c358fa4076320d7518c54bb0f12c6e86eb5e0875788a8023",
+   "path": "sounds/watrjam2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "628fdfb4942f60ceefdd7d029e399d4e9998f5902be96fac78eb75de24c74670",
+   "path": "sounds/watstor1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "f0a535c745ccc6695996dbb0c8d768394a19f04e9a634f3ffc30d39dbd01bba9",
+   "path": "sounds/watstor2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "94e08f6022b381b599942a3e6fbb1dc80d1e8536ec9d4a1379766b84002ca1e0",
+   "path": "sounds/windgen1.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "974732dfdfc4c87d949da0365aa9d1bdd91e0ad1034d41ba89029ea05a3f847f",
+   "path": "sounds/windgen2.wav",
+   "synced": false,
+   "when": "jingles"
+  },
+  {
+   "kind": "data",
+   "digest": "bb20e8120823844ca4d3416c413d104d2165cb8e198fb73e5a09926adbd918d5",
+   "path": "music/0.mp3",
+   "synced": false,
+   "when": "music"
+  },
+  {
+   "kind": "data",
+   "digest": "37003b9756547c5735b2b7676dfd6d1e3412d79ff878fb2ad4ad19490830f496",
+   "path": "music/1.mp3",
+   "synced": false,
+   "when": "music"
+  },
+  {
+   "kind": "data",
+   "digest": "7f0aa2917b4494f2c821fbc26c89437e4adf8cb334afb54b5c441a9f01b60391",
+   "path": "music/2.mp3",
+   "synced": false,
+   "when": "music"
+  },
+  {
+   "kind": "data",
+   "digest": "168d5779e2aa51acc5f648cb1d8cbb140ee974d66465d86701deea75ee3fae1a",
+   "path": "music/3.mp3",
+   "synced": false,
+   "when": "music"
+  },
+  {
+   "kind": "data",
+   "digest": "8811821fe349fa2cc39d20805672e533443dda1261cebc1ed52060ec584abfa9",
+   "path": "music/4.mp3",
+   "synced": false,
+   "when": "music"
+  },
+  {
+   "kind": "data",
+   "digest": "7bea6415b6ab0571942e8abdbfc46a9d91e68ecb53d23cc28b2f4e19251b20bd",
+   "path": "music/5.mp3",
+   "synced": false,
+   "when": "music"
+  },
+  {
+   "kind": "data",
+   "digest": "03ea40101ee0c87d50a471c53a14a29103ccb546250326d22afbc29b10f6e280",
+   "path": "music/6.mp3",
+   "synced": false,
+   "when": "music"
+  },
+  {
+   "kind": "data",
+   "digest": "95d0e63111325777c0d93aafe5b7db6db86ba1d82b82e26f9948a08e90008ac2",
+   "path": "music/7.mp3",
+   "synced": false,
+   "when": "music"
+  },
+  {
+   "kind": "data",
+   "digest": "0f3c317e5ca0d3b460418546be6463b51b925900f6e50ce26dbf121b5540a879",
+   "path": "music/8.mp3",
+   "synced": false,
+   "when": "music"
+  },
+  {
+   "kind": "data",
+   "digest": "bb20e8120823844ca4d3416c413d104d2165cb8e198fb73e5a09926adbd918d5",
+   "path": "music/9.mp3",
+   "synced": false,
+   "when": "music"
+  },
+  {
+   "kind": "data",
+   "digest": "37003b9756547c5735b2b7676dfd6d1e3412d79ff878fb2ad4ad19490830f496",
+   "path": "music/10.mp3",
+   "synced": false,
+   "when": "music"
+  },
+  {
+   "kind": "data",
+   "digest": "ccccba60fc7b5a39cbab5950c401ef21c988b2de736ee71fd0e21b4943d8efd9",
+   "path": "music/11.mp3",
+   "synced": false,
+   "when": "music"
+  },
+  {
+   "kind": "data",
+   "digest": "d59a5147fe47fc81ad98637aa2b7585d839e09018317da447fa96bd5763413e4",
+   "path": "music/12.mp3",
+   "synced": false,
+   "when": "music"
+  },
+  {
+   "kind": "data",
+   "digest": "42eb7261ec789beb793028be80b8c8dfe5d9af560144f1c5b8ebfe5d1ea71fa7",
+   "path": "music/13.mp3",
+   "synced": false,
+   "when": "music"
+  },
+  {
+   "kind": "data",
+   "digest": "d566af82e459bb4ec31b83af99db5fc673364d06e478dd6579a32b52bd4ec631",
+   "path": "music/14.mp3",
+   "synced": false,
+   "when": "music"
+  },
+  {
+   "kind": "data",
+   "digest": "8de60a46c5f62cb2a89d4cff68f00c3c3e5da4cf39a9f869f11dc43a8cf9f0b1",
+   "path": "music/15.mp3",
+   "synced": false,
+   "when": "music"
+  },
+  {
+   "kind": "data",
+   "digest": "834a581a61115f6c59acea22891895a13826af0b5b68caf80a073d6e93dd4bd9",
+   "path": "music/16.mp3",
+   "synced": false,
+   "when": "music"
+  },
+  {
+   "kind": "data",
+   "digest": "b3c43343aea18cc44bf35bff1d8c8bdd5d1c30577b155277366db8d83e82de68",
+   "path": "music/17.mp3",
+   "synced": false,
+   "when": "music"
   },
   {
    "kind": "data",
@@ -272,6 +1506,48 @@
   },
   {
    "name": "ho_ho_ho",
+   "type": "bool",
+   "default": true,
+   "scope": "client"
+  },
+  {
+   "name": "santa_hats",
+   "type": "bool",
+   "default": true,
+   "scope": "client"
+  },
+  {
+   "name": "elf_hats",
+   "type": "bool",
+   "default": true,
+   "scope": "client"
+  },
+  {
+   "name": "lights_on_buildings",
+   "type": "bool",
+   "default": true,
+   "scope": "client"
+  },
+  {
+   "name": "lights_on_trees",
+   "type": "bool",
+   "default": true,
+   "scope": "client"
+  },
+  {
+   "name": "snowballs",
+   "type": "bool",
+   "default": true,
+   "scope": "client"
+  },
+  {
+   "name": "jingles",
+   "type": "bool",
+   "default": true,
+   "scope": "client"
+  },
+  {
+   "name": "music",
    "type": "bool",
    "default": true,
    "scope": "client"
