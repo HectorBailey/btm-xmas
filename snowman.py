@@ -4,7 +4,7 @@
 
 It prints the mod's digest, which btm-playtest takes as --mod-set. A new unit changes the match, so unlike the Christmas mod
 every player must have this one. He is made here from the player's own game files: the light laser tower's definition with his own
-numbers, the Peewee's bullets, and a model and a script of his own, in which he fires from one arm and the other and rocks with it.
+numbers, the Peewee's bullets, and a model and a script of his own, in which he fires from one arm and the other and turns with it.
 """
 
 from __future__ import annotations
@@ -139,7 +139,7 @@ def standing(c: dict[str, int], side: str) -> list:
     turret = drum(0.4, 9.6, 7.8, 3.4, "noise6c")
     turret.add(drum(2.2, 6.6, 6.4, 1.6, "noise6d"))
 
-    # his chest, which rocks: a breastplate, a pack with exhausts, the axle of his arms, and the scarf in the player's colours
+    # his chest, which turns with his guns: a breastplate, a pack with exhausts, the axle of his arms, and the scarf in the player's colours
     torso = ball((0, 6.4, 0), 8.8, "snow", rings=4, sides=8, flat=0.86)
     torso.add(full_box((0, 6.2, -6.8), (5.4, 4.4, 2.4), side))
     torso.add(full_box((0, 5.4, -9.4), (3.2, 2.2, 0.3), "armpanel3"))
@@ -339,21 +339,20 @@ def script(pieces: list[str]) -> bytes:
         c.piece("uncache", p).piece("dontshade", p)
     code["Create"] = c.set_static(ARM, 0).set_static(BUSY, 0).start("SmokeUnit").start("Idle").end()
     # some seconds after the last aim he goes back to rest
-    code["Settle"] = (new().push(4).do("signal").push(4).do("mask").sleep(3000).turn("rarm", X, 0, 60).turn("larm", X, 0, 60).turn("torso", X, 0, 30).turn("torso", Y, 0, 30)
+    code["Settle"] = (new().push(4).do("signal").push(4).do("mask").sleep(3000).turn("rarm", X, 0, 60).turn("larm", X, 0, 60).turn("torso", Y, 0, 30)
         .set_static(BUSY, 0).end())
     code["AimPrimary"] = (new().do("local", "local").push(2).do("signal").push(2).do("mask").set_static(BUSY, 1)
         .push(300 * DEGREE).arg(0).axis("turn", "turret", Y).turn("head", Y, 0, 240)
         .push(200 * DEGREE, 0).arg(1).do("sub").axis("turn", "rarm", X).push(200 * DEGREE, 0).arg(1).do("sub").axis("turn", "larm", X)
         .axis("wait_turn", "turret", Y).axis("wait_turn", "rarm", X).axis("wait_turn", "larm", X).start("Settle").end(1))
-    # one arm fires a burst, then the other. The gun kicks back, and he rocks: back and away from that arm, then forward again.
+    # one arm fires a burst, then the other. The gun kicks back, and he turns a little with it, left and right.
     c = new().static(ARM).jump("right", unless=True)
     for side, away, following, name in (("l", 1, 0, "left"), ("r", -1, 1, "right")):
         c.label(name).set_static(ARM, following)
         c.piece("show", side + "fire")
-        c.push(-3.4 * 65536).axis("move_now", side + "gun", Z).turn("torso", X, -13, 220).turn("torso", Y, 14 * away, 230).turn("head", X, 6, 100)
+        c.push(-3.4 * 65536).axis("move_now", side + "gun", Z).turn("torso", Y, 8 * away, 110)
         c.sleep(110).piece("hide", side + "fire").move(side + "gun", Z, 0, 16)
-        c.sleep(60).turn("torso", X, 8, 150).turn("torso", Y, 0, 90).turn("head", X, 0, 60)
-        c.sleep(150).turn("torso", X, 0, 70).end()
+        c.sleep(60).turn("torso", Y, 0, 45).end()
     code["FirePrimary"] = c
     code["AimFromPrimary"] = new().do("local").push(pieces.index("torso")).set_arg(0).end()
     code["QueryPrimary"] = (new().do("local").static(ARM).jump("right", unless=True).push(pieces.index("lfire")).set_arg(0).end()
