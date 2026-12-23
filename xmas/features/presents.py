@@ -296,7 +296,8 @@ def build(ctx: Context) -> list[Part]:
                 others.add(model)
     # Each model is one present, of the kind most of its weapons ask for; one that a torpedo or a shell shares stays as it is.
     chosen = {model: count.most_common(1)[0][0] for model, count in sorted(kinds.items()) if model not in others}
-    looks = {model: i % len(LOOKS) for i, model in enumerate(chosen)}
+    # They start three on, so that the bombs are red, which shows up on the snow.
+    looks = {model: (i + 3) % len(LOOKS) for i, model in enumerate(chosen)}
     used = sorted({(kind, looks[model]) for model, kind in chosen.items()}, key=lambda u: (u[0].name, u[1]))
     entries = [
         (texture_name(kind, number, side), [paper(kind, LOOKS[number], side)])
