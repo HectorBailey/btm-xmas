@@ -9,10 +9,10 @@
 
 //	model=plasma;
 
-	range=250;
+	range=280;
 	reloadtime=.4;
 	weapontimer=1;
-	weaponvelocity=300;
+	weaponvelocity=340;
 	sprayangle=1024;
 	areaofeffect=8;
 	burst=3;
@@ -35,6 +35,6 @@
 
 	[DAMAGE]
 		{
-		default=8;
+		default=10;
 		}
 	}

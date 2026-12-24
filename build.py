@@ -24,7 +24,7 @@ from pathlib import Path
 from xmas.context import Context, Part
 
 NAME = "Christmas"
-VERSION = "1.2"
+VERSION = "1.3"
 # In load order of the parts, each with the name of its switch, which players see in the mod menu: those that the menu can
 # change during a match first. A feature that fails stops the build unless --skip names it.
 FEATURES = {

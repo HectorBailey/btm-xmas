@@ -1,7 +1,7 @@
 {
  "format": 1,
  "name": "Christmas",
- "version": "1.2",
+ "version": "1.3",
  "parts": [
   {
    "kind": "lua",
@@ -1398,7 +1398,7 @@
   },
   {
    "kind": "data",
-   "digest": "d51b607c6178f602edf82889db23f6fd99f845e03aac74fe2d7904d64847ec36",
+   "digest": "f90c3871f47fec93591bc724d6d2a9d29de4fe09d0e2bbab7519ad808b61b758",
    "path": "weapons/snowman_weapon.tdf"
   },
   {
@@ -1413,7 +1413,7 @@
   },
   {
    "kind": "data",
-   "digest": "5d431c1458af3d607b40a06a59f0d512b7fa9739a9a91aad36865be002292ee5",
+   "digest": "57856ab55bf0d9fbd248428e20f41a6ec7ea216490783f293838bc090ea52200",
    "path": "units/armsnow.fbi"
   },
   {
@@ -1438,7 +1438,7 @@
   },
   {
    "kind": "data",
-   "digest": "451a6cb015affb01ccd952408c9192bfffd307cdc7a9c30d54d534aa2d8ff52c",
+   "digest": "0972638ff38f34879a8f812e68384e79d5a414ad3ec7de0080206c275f5eb347",
    "path": "units/corsnow.fbi"
   },
   {
