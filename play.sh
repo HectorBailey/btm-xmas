@@ -5,6 +5,8 @@
 #     ./play.sh
 #     ./play.sh --no-music --fullscreen
 #
+# Snow on the ground is off unless --settle switches it on.
+#
 # Everyone in a match needs the same mod, as it has a new unit, the Snowman; --no-snowman leaves him out, to play with people
 # who don't have the mod. In a match, F10 opens btm's mod menu, which switches the snow, tracks, nano spray and selection.
 #
@@ -28,7 +30,7 @@ while [ "$n" -gt 0 ]; do
   case $a in
   --no-snowman) continue ;;
   --no-snow) a=falling_snow ;;
-  --no-settle) a=snow_on_the_ground ;;
+  --settle) set -- "$@" --client-setting "$mod:snow_on_the_ground=1"; continue ;;
   --no-tracks) a=tracks_in_the_snow ;;
   --no-nano) a=red_and_green_nano_spray ;;
   --no-selection) a=stars_and_trees_on_selected ;;

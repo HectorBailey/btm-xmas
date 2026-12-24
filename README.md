@@ -4,7 +4,7 @@ A Christmas mod for Total Annihilation, played with [btm](https://github.com/ozg
 
 ![A bombing run of presents](preview/match-bombing-run.png)
 
-- Snow that falls and settles, with tracks and footprints in it
+- Falling snow, and if you switch it on, snow that settles on the ground with tracks and footprints in it
 - Santa hats on the Commanders and elf hats on everything that builds
 - Lights on the trees, metal extractors, solar collectors and wind turbines
 - Snowballs for bullets, and presents for bombs and missiles
@@ -30,6 +30,8 @@ It puts the mod in btm's mod store and prints its digest. `play.sh` does that an
 `tools/release.sh` makes a new version in `christmas/` and pushes it.
 
 ## Switching features off
+
+Everything is on to begin with except the snow on the ground, which the mod menu switches on.
 
 **F10** in a match opens btm's mod menu. The snow, the tracks, the nano spray and the stars and trees change at once. The others
 swap files of the game, so they are set before it starts, for example:

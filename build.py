@@ -44,6 +44,8 @@ FEATURES = {
     "music": "music",
     "snowman": "",
 }
+# Off until a player switches them on. The tracks are drawn in the settled snow, so they show only with it.
+OFF = {"settle"}
 
 # The game and its display each number the units, sounds and more from these, and must read the same ones (btm's specs/mods.md, 2).
 SHARED = (".TDF", ".FBI", ".COB", ".OTA", ".TNT")
@@ -103,7 +105,7 @@ def manifest(features: dict[str, list[Part]], new: Callable[[str], bool]) -> byt
             raise SystemExit(f"unknown part kind {p.kind}")
     if len(entries) > 4096:
         raise SystemExit(f"{len(entries)} parts, and a mod holds at most 4096")
-    switches = [{"name": FEATURES[f], "type": "bool", "default": True, "scope": "client"} for f in features if FEATURES[f]]
+    switches = [{"name": FEATURES[f], "type": "bool", "default": f not in OFF, "scope": "client"} for f in features if FEATURES[f]]
     doc = {"format": 1, "name": NAME, "version": VERSION, "parts": entries, "settings": switches}
     if any(e["kind"] == "lua" for e in entries):
         doc["requires"] = {"client_lua": 1}
