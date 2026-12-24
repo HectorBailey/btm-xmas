@@ -22,9 +22,12 @@ SIDES = {"arm": ("ARM", "ARMSNOW"), "core": ("CORE", "CORSNOW")}
 # Weapon numbers and unit numbers that nothing in the game or its unit packs uses.
 WEAPON, WEAPON_ID = "SNOWMAN_EMG", 216
 NUMBERS = {"ARMSNOW": 1225, "CORSNOW": 1226}
-# Half a light laser tower's damage at about half its price, with less range, and tougher for what he costs.
-STATS = {"BuildCostMetal": 130, "BuildCostEnergy": 1300, "BuildTime": 2400, "MaxDamage": 520, "SightDistance": 330}
-RANGE = 250
+# Half a light laser tower's price, with a little less range. For the same metal he holds off about four attackers where the tower
+# holds off three.
+STATS = {"BuildCostMetal": 130, "BuildCostEnergy": 1300, "BuildTime": 2400, "MaxDamage": 650, "SightDistance": 360}
+RANGE = 280
+# of each snowball: a Peewee's bullet does 8, at 300
+DAMAGE, SPEED = 10, 340
 # Free places on the build pages: the menu number is the page and one more, the button counts from 0.
 BUILDERS = {"COM": (5, 2), "CK": (5, 3), "CV": (5, 3), "CA": (5, 3)}
 
@@ -499,7 +502,7 @@ def build(ctx: Context) -> list[Part]:
     button, large = ({side: portrait(him[side], palette, textures, size, side == "core") for side in SIDES} for size in (64, 96))
     emg = re.search(r"(?is)\[EMG\]\s*\{.*?\[DAMAGE\]\s*\{.*?\}\s*\}", ctx.read("weapons/weapons.tdf").decode("latin-1"))[0]
     emg = emg.replace("[EMG]", f"[{WEAPON}]", 1)
-    emg = with_keys(emg, {"ID": WEAPON_ID, "name": "Snowballs", "range": RANGE})
+    emg = with_keys(emg, {"ID": WEAPON_ID, "name": "Snowballs", "range": RANGE, "weaponvelocity": SPEED, "default": DAMAGE})
     corpse = f"""[snowman_dead]
 	{{
 	world=All Worlds;
