@@ -1,11 +1,11 @@
 {
  "format": 1,
  "name": "Christmas",
- "version": "1.3",
+ "version": "1.4",
  "parts": [
   {
    "kind": "lua",
-   "digest": "e150f99bcea46a4060bd541dcd370f2891162063061d391fef3a833b3f79e21d",
+   "digest": "42557d3bb9721af0707c46be01ceb6b994744bb0f167ead293d23388cda02146",
    "name": "snow.lua",
    "synced": false,
    "when": "falling_snow"
